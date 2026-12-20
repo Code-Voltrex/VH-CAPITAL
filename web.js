@@ -280,3 +280,8 @@ $('#cop').onclick = async e => {
   if (id) $('#' + id).classList.add('tuyo');
   if (/iPhone|iPad/.test(u)) $('#dN').textContent = 'Todavía no hay versión para iPhone. Puedes instalarla en un computador con Windows o en un teléfono Android.';
 }
+// Versión, fecha y tamaño de los instaladores: los escribe GitHub en cada versión nueva.
+fetch('descargas/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(v => {
+  const mb = n => num(n / 1e6, 1) + ' MB';
+  $('#dV').textContent = `Versión ${v.version}, del ${v.fecha}.`; $('#sW').textContent = 'Instalador de ' + mb(v.windows); $('#sA').textContent = 'Archivo APK de ' + mb(v.android);
+}).catch(() => {});
