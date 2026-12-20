@@ -58,7 +58,7 @@ const anios = n => n === 1 ? '1 año' : n + ' años';
     mirar(foco, a, m);
     $('#esce').innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === caso}"><b>${NOM[i][0]}</b><span></span>${NOM[i][1]}</button>`).join(''); R.forEach((r, i) => { $('#esce').children[i].children[1].textContent = plata(a * veces(r, k)); });
     $('#notaH').textContent = `No inventamos una tasa: probamos tu plan partiendo en cada mes desde 1871 con los datos reales de la bolsa de EE.UU. (S&P 500 con dividendos). Este caso equivale a ${anual(m)} al año. Aportes a fin de mes, sin impuestos, comisiones ni inflación. ${k > 720 ? 'Para más de 60 años usamos la tasa de 60. ' : ''}El pasado no asegura el futuro.`;
-    const de = vis, tx = v => { const s = plata(v); T.textContent = s; T.classList.toggle('lar', s.length > 17); }; cancelAnimationFrame(raf); vis = fin; try { localStorage.setItem('vh_plan', JSON.stringify([cu.value, an.value, mo.value, caso, meta])); } catch (_) {}
+    const de = vis, tx = v => { const s = plata(v); T.textContent = s; T.classList.toggle('lar', s.length > 17); }; cancelAnimationFrame(raf); vis = fin; try { localStorage.setItem('vh_plan2', JSON.stringify([cu.value, an.value, mo.value, caso, meta])); } catch (_) {}
     if (quieto || !animar || document.hidden || !isFinite(fin) || !isFinite(de)) return tx(fin); let t0; raf = requestAnimationFrame(function f(t) { t0 ??= t; const q = Math.min(1, (t - t0) / 600); tx(q < 1 ? de + (fin - de) * (1 - Math.pow(1 - q, 3)) : fin); if (q < 1) raf = requestAnimationFrame(f); });
   }
   function mirar(i, a = leer(cu.value), m = casos(M[M.length - 1])[caso]) { foco = i; [...$('#cols').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const q = M[i], x = a * q, f = a * veces(m, q); $('#cuad').innerHTML = '<b></b> habrías puesto <b></b> y tendrías <b></b>. <span></span>'; const b = $('#cuad').children; b[0].textContent = `En ${dur(q)}`; b[1].textContent = plata(x); b[2].textContent = plata(f); b[3].textContent = i === M.length - 1 ? 'Toca una columna para ver otro momento.' : ''; }
@@ -69,7 +69,7 @@ const anios = n => n === 1 ? '1 año' : n + ' años';
   const SUG = { CLP: 50000, COP: 200000, ARS: 50000, MXN: 1000 }, pas = () => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, leer(cu.value)))))); return leer(cu.value) >= p * 5 ? p : p / 2 < 1 ? 1 : p / 2; };
   document.querySelectorAll('.num button').forEach(b => b.onclick = () => { if (b.dataset.c) cu.value = num(Math.max(0, leer(cu.value) + b.dataset.c * pas()), 2); else an.value = num(Math.max(1, leer(an.value) + +b.dataset.a), 2); cambiar(); });
   let mAnt = mo.value; mo.onchange = () => { if (leer(cu.value) === (SUG[mAnt] || 50)) cu.value = num(SUG[mo.value] || 50); mAnt = mo.value; cambiar(); }; [cu, an].forEach(e => { e.oninput = () => cambiar(); e.onfocus = () => e.select(); e.onblur = () => { const v = leer(e.value); if (isFinite(v)) e.value = num(v, 2); }; });
-  try { const s = JSON.parse(localStorage.getItem('vh_plan')); if (s) { cu.value = s[0]; an.value = s[1]; mo.value = mAnt = s[2]; caso = [0, 1, 2].includes(s[3]) ? s[3] : 1; meta = s[4]; } } catch (_) {}
+  try { const s = JSON.parse(localStorage.getItem('vh_plan2')); if (s && leer(s[0]) >= 0 && leer(s[1]) > 0) { cu.value = s[0]; an.value = s[1]; mo.value = mAnt = s[2]; caso = [0, 1, 2].includes(s[3]) ? s[3] : 1; meta = s[4]; } } catch (_) {}
   marca(); AL_VER.simulador = () => { vis = 0; [...$('#cols').querySelectorAll('i')].forEach(i => i.style.height = 0); cambiar(); };
 }
 
