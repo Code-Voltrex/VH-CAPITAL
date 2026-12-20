@@ -51,6 +51,25 @@
   es.oninput = ver; addEventListener('datos', ver); ver();
 }
 
+/* ═════════ EMPRESAS QUE YA CONOCES: US$ 1.000 hace 5 años ═════════ */
+{
+  const B = 'https://zwqejyxzgpjrubewletw.supabase.co/functions/v1/mercado', E = [['AAPL', 'Apple'], ['MSFT', 'Microsoft'], ['GOOGL', 'Google'], ['AMZN', 'Amazon'], ['NVDA', 'Nvidia'], ['TSLA', 'Tesla'], ['KO', 'Coca-Cola'], ['MCD', "McDonald's"], ['DIS', 'Disney'], ['NKE', 'Nike'], ['NFLX', 'Netflix'], ['INTC', 'Intel']], G = {}, sv = $('#ser'); let sel = 0, raf, f = 1;
+  const pintar = () => {
+    const l = G[E[sel][0]], W = sv.clientWidth, H = sv.clientHeight; if (!l || !W) return; const v = l.map(q => q[1] / l[0][1] * 1000), mn = Math.min(...v, 1000) * .95, mx = Math.max(...v, 1000), x = i => 10 + i / (v.length - 1) * (W - 20), y = q => 22 + (mx - q) / (mx - mn) * (H - 40), n = Math.max(1, Math.round((v.length - 1) * f)), c = v[v.length - 1] >= 1000 ? 'var(--verde)' : 'var(--rojo)';
+    sv.innerHTML = `<path d="M0 ${y(1000)}H${W}" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><path d="${v.slice(0, n + 1).map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(n)}" cy="${y(v[n])}" r="9" fill="${c}" stroke="var(--bg)" stroke-width="4"/>`;
+  };
+  const traer = t => G[t] ? Promise.resolve() : fetch(B + '?empresa=' + t).then(r => r.ok ? r.json() : Promise.reject()).then(j => { G[t] = j.serie; });
+  function abrir(i, an = true) {
+    sel = i; [...$('#emp').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const [t, n] = E[i];
+    return traer(t).then(() => { if (sel !== i) return; const l = G[t], v = l[l.length - 1][1] / l[0][1] * 1000; $('#eDic').innerHTML = `En ${n} hoy tendrías <span class="${v >= 1000 ? 'v' : 'r'}">US$ ${num(v)}</span>.`; cancelAnimationFrame(raf); if (quieto || !an || document.hidden) { f = 1; return pintar(); } let t0; (function g(m) { t0 ??= m; f = Math.min(1, (m - t0) / 900); pintar(); if (f < 1) raf = requestAnimationFrame(g); })(performance.now()); }).catch(() => { if (sel === i && i) $('#eDic').textContent = 'No pudimos traer ese dato. Toca otra empresa.'; else if (!i) throw 0; });
+  }
+  $('#emp').innerHTML = E.map(([t, n], i) => `<button type="button" data-i="${i}" aria-label="${n}" title="${n}"><img alt="" loading="lazy" src="${B}?img=${encodeURIComponent('https://financialmodelingprep.com/image-stock/' + t + '.png')}"></button>`).join('');
+  $('#emp').querySelectorAll('img').forEach((m, i) => m.onerror = () => { m.replaceWith(E[i][1]); });
+  $('#emp').onclick = e => { const b = e.target.closest('button'); if (b) abrir(+b.dataset.i); };
+  // La sección aparece solo si el servidor responde.
+  abrir(0, false).then(() => { $('#empresas').hidden = false; pintar(); }).catch(() => {}); new ResizeObserver(pintar).observe(sv);
+}
+
 /* ═════════ HOY EN EL MERCADO (puente de precios en Supabase) ═════════ */
 fetch('https://zwqejyxzgpjrubewletw.supabase.co/functions/v1/mercado?hoy=1').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
   const L = (j.hoy || []).filter(x => x.precio > 0); if (L.length < 3) return; $('#hy').innerHTML = L.map(() => '<div><span></span><b></b><small></small></div>').join('');
