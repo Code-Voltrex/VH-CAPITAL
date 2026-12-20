@@ -69,8 +69,8 @@
     sac += ((modo === 'viaje' && !pausa && bj > .8 ? Math.min(1, bj / 4) : 0) - sac) * .08; const sh = quieto ? 0 : sac * .16; cam.position.set(cp.x + Math.sin(now / 31) * sh, cp.y + Math.sin(now / 23) * sh, cp.z); cam.lookAt(ct); const fov = 50 + sac * 9; if (Math.abs(cam.fov - fov) > .05) { cam.fov = fov; cam.updateProjectionMatrix(); }
     piso.position.set(Math.round(p.x / 4) * 4, 0, 0); barras.forEach(b => { const d = b.userData.k - u; b.visible = modo === 'fin' ? d > -110 : d > -48 && d < 125; }); via.children.forEach(o => { if (o.isSprite) { const d = o.userData.x - p.x; o.visible = d > -5 && d < 150; o.material.opacity = Math.min(1, (d + 5) / 5); } }); $('#tinte').style.opacity = modo === 'viaje' ? Math.min(.42, Math.max(0, -DD[i0 + k] - .08)) : 0; R.render(E, cam);
   }
-  // Si el equipo no llega a 40 cuadros por segundo, baja la nitidez del 3D hasta que vaya fluido.
-  function ajustar(dt) { if (!R || dt <= 0) return; lento = lento * .96 + dt * .04; if (++bien > 45 && lento > .025 && calidad > .7) { calidad = Math.max(.7, calidad * .8); R.setPixelRatio(calidad); R.setSize(W, H, false); bien = 0; lento = .016; } }
+  // Si el equipo no llega a 28 cuadros por segundo, baja la nitidez del 3D hasta que vaya fluido.
+  function ajustar(dt) { if (!R || dt <= 0) return; lento = lento * .96 + dt * .04; if (++bien > 45 && lento > .036 && calidad > .9) { calidad = Math.max(.9, calidad * .85); R.setPixelRatio(calidad); R.setSize(W, H, false); bien = 0; lento = .016; } }
   /* ── Tablero ── */
   function pintaHud() {
     const k = Math.min(N - 1, Math.floor(u)), i = i0 + k, den = R1.de[k], v = R1.v[k]; $('#hF').textContent = 1970 + Math.floor(i / 12); const cr = CRISIS.find(c => i >= c[0] - 8 && i <= c[0] + 6);
