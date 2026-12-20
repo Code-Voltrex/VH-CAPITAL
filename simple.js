@@ -13,7 +13,7 @@
   function cambiar(animar = true) {
     [cu, an].forEach(e => e.style.width = Math.max(2.6, e.value.length * .62 + 1.1) + 'em'); const o = plan(), T = $('#total'); if (!o) { T.textContent = '…'; return; } B = forma(o); const fin = o.f(o.n), de = vis, A0_ = A || B.map(() => [0, 0]); cancelAnimationFrame(raf); let t0;
     const texto = v => { const s = plata(v); T.textContent = s; T.classList.toggle('lar', s.length > 13); };
-    if (quieto || !animar) { A = B; vis = fin; texto(fin); return pintar(); }
+    if (quieto || !animar || document.hidden) { A = B; vis = fin; texto(fin); return pintar(); }
     (function f(n) { t0 ??= n; const k = Math.min(1, (n - t0) / 700), e = 1 - Math.pow(1 - k, 3); A = B.map((q, i) => [A0_[i][0] + (q[0] - A0_[i][0]) * e, A0_[i][1] + (q[1] - A0_[i][1]) * e]); vis = k < 1 && isFinite(fin) && isFinite(de) ? de + (fin - de) * e : fin; texto(vis); pintar(); if (k < 1) raf = requestAnimationFrame(f); })(performance.now());
     try { localStorage.setItem('vh_frase', JSON.stringify([cu.value, an.value, mo.value, r])); } catch (_) {}
   }
@@ -25,7 +25,7 @@
   let g = false; const mover = e => { pos = Math.max(.02, Math.min(1, (e.clientX - ola.getBoundingClientRect().left) / ola.clientWidth)); pintar(); }; ola.onpointerdown = e => { g = true; mover(e); }; ola.onpointermove = e => { if (g || e.pointerType === 'mouse') mover(e); }; addEventListener('pointerup', () => g = false);
   try { const s = JSON.parse(localStorage.getItem('vh_frase')); if (s) { cu.value = s[0]; an.value = s[1]; mo.value = s[2]; r = +s[3] || 8; if (!R.some(x => x[1] === r)) $('#otro').value = r; } } catch (_) {}
   const nota = () => { const n = X.n - 1; $('#notaH').textContent = `Es una estimación, no una promesa. La bolsa de EE.UU. ha rendido ${num((Math.pow(X.tr[n] / X.tr[0], 12 / n) - 1) * 100, 1)} % al año desde 1871, con años muy buenos y otros muy malos. Sin descontar impuestos ni inflación.`; };
-  marca(); nota(); addEventListener('datos', nota); cambiar(); const roO = new ResizeObserver(pintar); roO.observe(ola); document.fonts && document.fonts.ready.then(pintar);
+  marca(); nota(); addEventListener('datos', nota); cambiar(false); const roO = new ResizeObserver(pintar); roO.observe(ola); document.fonts && document.fonts.ready.then(pintar);
 }
 
 /* ═════════ ¿Y SI LA BOLSA CAE? Datos reales del S&P 500 con dividendos ═════════ */
