@@ -24,7 +24,7 @@ function cielo() {
 $('#cielo').onclick = () => { manual = raiz.dataset.cielo !== 'dia'; cielo(); };
 cielo(); noche = nocheMeta; setInterval(cielo, 60000);
 
-/* ═════════ GALERÍA CURVA ═════════ */
+/* ═════════ LA APP EN 360° ═════════ */
 {
   const A = [['guia', 'Te recibe y te guía', 'Seis pasos cortos la primera vez. Puedes volver a verlos cuando quieras.'],
     ['inicio', 'Inicio', 'Cuánto vale tu cartera y cuánto has ganado por día, mes, año o desde que partiste.'],
@@ -33,25 +33,27 @@ cielo(); noche = nocheMeta; setInterval(cielo, 60000);
     ['motor', 'Motor V.H.', 'Pregúntale lo que quieras sobre tu cartera, una acción o un término.'],
     ['ranking', 'Ranking', 'Acciones ordenadas según calidad, precio y momento, con el motivo a la vista.'],
     ['gatillos', 'Gatillos', 'Las señales del negocio que te harían cambiar de opinión, escritas de antemano.'],
-    ['historial', 'Historial', 'Todas tus compras, ventas y dividendos, y si seguiste tu propio plan.']];
-  const ti = $('#tira'); ti.innerHTML = A.map(([f, n], i) => `<button type="button" data-i="${i}" aria-label="${n}"><img src="capturas/${f}.jpg" alt="Pantalla ${n} de la app" width="412" height="880" draggable="false"></button>`).join('');
-  const B = [...ti.children]; let ac = -1;
-  function curva() {
-    const c = ti.scrollLeft + ti.clientWidth / 2; let m = 1e9, j = 0;
-    const X = B.map(b => b.offsetLeft - ti.offsetLeft + b.offsetWidth / 2 - c);
-    B.forEach((b, i) => { const d = X[i] / 620; if (Math.abs(X[i]) < m) { m = Math.abs(X[i]); j = i; } const q = Math.max(-1.3, Math.min(1.3, d)); b.firstChild.style.transform = quieto ? '' : `perspective(1300px) rotateY(${-q * 34}deg) scale(${.94 + q * q * .13})`; });
-    if (j !== ac) { ac = j; $('#cT').textContent = A[j][1]; $('#cP').textContent = A[j][2]; }
+    ['historial', 'Historial', 'Todas tus compras, ventas y dividendos, y si seguiste tu propio plan.']], n = A.length, P = 360 / n;
+  const es = $('#esc'), aro = $('#aro'), lu = $('#lupa'); let ang = -P, meta = -P, inc = -7, vel = 0, g = null, ac = -1, quietoHasta = 0, vis = false;
+  aro.innerHTML = A.map(([f, t], i) => `<button type="button" data-i="${i}" tabindex="-1" aria-label="${t}"><img src="capturas/${f}.jpg" alt="Pantalla ${t} de la app" draggable="false"><span class="at" aria-hidden="true"><img src="icono.png" alt="" draggable="false"></span></button>`).join('');
+  const B = [...aro.children]; let rad = 0;
+  const medir = () => { rad = innerWidth < 700 ? 330 : 480; B.forEach((b, i) => b.style.transform = `rotateY(${i * P}deg) translateZ(${rad}px)`); };
+  const frente = () => ((Math.round(-ang / P) % n) + n) % n;
+  const ir = d => { meta = Math.round(meta / P) * P - d * P; vel = 0; quietoHasta = performance.now() + 6000; };
+  function cuadro(t) {
+    if (vis) {
+      if (!g) { if (Math.abs(vel) > .02) { meta += vel; vel *= .95; if (Math.abs(vel) <= .02) meta = Math.round(meta / P) * P; } else if (!quieto && t > quietoHasta && !lu.open) meta -= .12; }
+      ang += (meta - ang) * (quieto ? 1 : .12); aro.style.transform = `translateZ(${-rad * .92}px) rotateX(${inc}deg) rotateY(${ang}deg)`;
+      const f = frente(); if (f !== ac) { ac = f; $('#cT').textContent = A[f][1]; $('#cP').textContent = A[f][2]; }
+    } requestAnimationFrame(cuadro);
   }
-  const ir = (i, s = true) => { const b = B[(i + B.length) % B.length]; ti.scrollTo({ left: b.offsetLeft - ti.offsetLeft + b.offsetWidth / 2 - ti.clientWidth / 2, behavior: s && !quieto ? 'smooth' : 'instant' }); };
-  ti.addEventListener('scroll', () => requestAnimationFrame(curva), { passive: true });
-  // Arrastre con el mouse (en el teléfono se desliza con el dedo).
-  let g = null; ti.onpointerdown = e => { if (e.pointerType === 'mouse') g = { x: e.clientX, s: ti.scrollLeft, m: 0 }; };
-  addEventListener('pointermove', e => { if (!g) return; const d = e.clientX - g.x; g.m = Math.max(g.m, Math.abs(d)); if (g.m > 4) { ti.style.scrollSnapType = 'none'; ti.scrollLeft = g.s - d; } });
-  addEventListener('pointerup', () => { if (!g) return; const m = g.m; g = null; if (m > 4) { curva(); ir(ac); setTimeout(() => ti.style.scrollSnapType = '', 500); ti.dataset.m = 1; setTimeout(() => delete ti.dataset.m, 50); } });
-  ti.onclick = e => { const b = e.target.closest('button'); if (b && !ti.dataset.m) ir(+b.dataset.i); };
-  ti.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); ir(ac + d); } };
-  $('#ant').onclick = () => ir(ac - 1); $('#sig').onclick = () => ir(ac + 1);
-  const roT = new ResizeObserver(() => { ir(ac < 0 ? 2 : ac, false); curva(); }); roT.observe(ti);
+  es.onpointerdown = e => { g = { x: e.clientX, y: e.clientY, a: meta, i: inc, m: 0, u: e.clientX, b: e.target.closest('button') }; vel = 0; };
+  addEventListener('pointermove', e => { if (!g) return; const d = e.clientX - g.x; g.m = Math.max(g.m, Math.abs(d)); meta = g.a + d * .28; vel = (e.clientX - g.u) * .28; g.u = e.clientX; if (e.pointerType === 'mouse') inc = Math.max(-32, Math.min(18, g.i - (e.clientY - g.y) * .1)); });
+  addEventListener('pointerup', () => { if (!g) return; const { m, b } = g; g = null; quietoHasta = performance.now() + 6000; if (m < 6 && b) { const i = +b.dataset.i; if (i === frente()) { lu.firstChild.src = `capturas/${A[i][0]}.jpg`; lu.firstChild.alt = A[i][1]; lu.showModal(); } else { let d = ((i - frente()) % n + n) % n; if (d > n / 2) d -= n; ir(d); } } else if (Math.abs(vel) < .3) { vel = 0; meta = Math.round(meta / P) * P; } });
+  addEventListener('pointercancel', () => { g = null; });
+  lu.onclick = () => lu.close(); es.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); ir(d); } };
+  $('#ant').onclick = () => ir(-1); $('#sig').onclick = () => ir(1); addEventListener('resize', medir); medir();
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(es); requestAnimationFrame(cuadro);
 }
 
 /* ═════════ EN SIMPLE (mismas explicaciones que trae la app) ═════════ */
@@ -93,3 +95,5 @@ fetch('descargas/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json()
   const mb = n => num(n / 1e6, 1) + ' MB';
   $('#dV').textContent = `Versión ${v.version}, del ${v.fecha}.`; $('#sW').textContent = 'Instalador de ' + mb(v.windows); $('#sA').textContent = 'Archivo APK de ' + mb(v.android);
 }).catch(() => {});
+// ¿Ya hay una sesión abierta en este navegador? El botón lo dice.
+try { if (localStorage.getItem('flutter.vh_mantener') === '"1"' && localStorage.getItem('sb-zwqejyxzgpjrubewletw-auth-token')) document.querySelectorAll('[data-entrar]').forEach(b => b.textContent = b.closest('.top') ? 'Mi terminal' : 'Abrir mi terminal'); } catch (_) {}
