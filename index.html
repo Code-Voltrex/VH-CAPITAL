@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-cielo="noche">
+<html lang="es" data-cielo="dia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V.H. Capital · Terminal de inversión a largo plazo</title>
-<meta name="description" content="Terminal gratuita para seguir y entender tus inversiones a largo plazo, en el navegador, Windows y Android. Explora 155 años de mercado sin crear una cuenta.">
-<meta property="og:title" content="V.H. Capital · Terminal de inversión a largo plazo">
-<meta property="og:description" content="155 años de mercado, calculadora sin límites y tu cartera en el navegador, Windows y Android. Gratis.">
+<title>V.H. Capital · Haz crecer tu dinero</title>
+<meta name="description" content="App gratuita para invertir a largo plazo sin enredos. En el navegador, Windows y Android.">
+<meta property="og:title" content="V.H. Capital · Haz crecer tu dinero">
+<meta property="og:description" content="Mira cuánto podrías juntar y sigue tus inversiones de forma simple. Gratis.">
 <meta property="og:image" content="https://code-voltrex.github.io/VH-CAPITAL/capturas/portada.jpg">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icono.png">
@@ -49,7 +49,7 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .top nav a{text-decoration:none;color:#BCCADB;padding:10px 0}.top nav a:hover{color:#fff}
 .top .d{margin-left:auto;display:flex;align-items:center;gap:8px}
 .ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#BCCADB}.ico:hover{color:#fff;background:#1B2233}.ico svg{width:20px}
-#cielo{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid #33435E;background:none;color:#E6EAF2;font-size:14.5px;cursor:pointer;white-space:nowrap}
+#cielo{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:99px;border:1px solid #33435E;background:none;color:#E6EAF2;font-size:14.5px;cursor:pointer;white-space:nowrap}
 #cielo svg{width:18px}
 .top .b{min-height:44px;padding:8px 20px;background:#3FB950;color:#06210D;font-size:15.5px}
 @media(max-width:1060px){.top nav{display:none}}
@@ -57,60 +57,72 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 </style>
 <header class="top"><div class="w">
   <a href="#inicio" aria-label="V.H. Capital, ir al inicio"><img src="logo.png" alt="V.H. Capital" width="143" height="38"></a>
-  <nav aria-label="Secciones"><a href="#inicio">Mercado</a><a href="#app">La app</a><a href="#calculadora">Calculadora</a><a href="#simple">En simple</a><a href="#preguntas">Preguntas</a></nav>
+  <nav aria-label="Secciones"><a href="#caidas">¿Y si cae?</a><a href="#app">La app</a><a href="#simple">Aprende</a><a href="#preguntas">Preguntas</a></nav>
   <div class="d">
     <a class="ico" href="https://www.instagram.com/l_voltrex_l" target="_blank" rel="noopener" aria-label="Instagram @l_voltrex_l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor"/></svg></a>
     <a class="ico" href="https://www.linkedin.com/in/victorhenriquez94" target="_blank" rel="noopener" aria-label="LinkedIn de Víctor Henríquez"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-2 3.9-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg></a>
-    <button id="cielo" type="button" title="Cambiar entre día y noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg><span></span></button>
+    <button id="cielo" type="button" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
     <a class="b" href="app/" data-entrar>Entrar</a>
   </div>
 </div></header>
 
-<!-- ───────── PORTADA: LA TERMINAL ───────── -->
+<!-- ───────── PORTADA: UNA FRASE Y UN GRÁFICO ───────── -->
 <style>
-#inicio{padding:26px 0 40px}
-#inicio .w{width:min(1560px,100% - 40px)}
-.pres{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end;margin-bottom:20px}
-h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-weight:760;text-wrap:balance}
-.pres p{color:var(--mut);font-size:18px;margin-top:10px;max-width:70ch}
-.pres .bs{display:flex;gap:10px;flex-wrap:wrap}
-.term{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
-.mando{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.mando [role=tab]{min-height:40px;padding:6px 14px;border:0;border-radius:9px;background:none;cursor:pointer;font-size:15px;font-weight:600;color:var(--mut)}.mando [role=tab]:hover{color:var(--ink)}.mando [aria-selected=true]{background:var(--panel2);color:var(--ink)}
-.cmd{position:relative;flex:1 1 300px;margin-left:auto;max-width:560px}
-.cmd input{width:100%;height:42px;border-radius:9px;border:1px solid var(--line);background:var(--bg);padding:0 14px 0 34px;font-size:16px}.cmd input:focus{outline:2px solid var(--verde);outline-offset:0}
-.cmd::before{content:"";position:absolute;left:14px;top:16px;width:8px;height:8px;border:solid var(--verde);border-width:2.5px 2.5px 0 0;transform:rotate(45deg);z-index:1}
-#sug{position:absolute;z-index:9;left:0;right:0;top:48px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-height:380px;overflow:auto}
-#sug button{display:flex;justify-content:space-between;gap:14px;width:100%;min-height:42px;padding:6px 12px;border:0;background:none;text-align:left;border-radius:8px;cursor:pointer;font-size:15px}#sug button:hover,#sug .on{background:var(--panel2)}#sug b{white-space:nowrap}#sug span{color:var(--mut);text-align:right}
-.pans{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);gap:1px;background:var(--line);height:clamp(660px,calc(100svh - 190px),980px)}
-.pn{background:var(--bg);display:flex;flex-direction:column;position:relative}.pn[hidden]{display:none}
-.pans.uno{grid-template:minmax(0,1fr)/minmax(0,1fr)}
-.pn header{display:flex;align-items:center;gap:6px 12px;padding:8px 12px 4px;flex-wrap:wrap;min-height:46px}.pn h2{font-size:16px;line-height:1.2;letter-spacing:0;font-weight:700;margin-right:auto}
-.pn header button,.pn header select{min-height:32px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;color:var(--mut)}.pn header select{color:var(--ink);background:var(--panel)}.pn header button:hover{color:var(--ink)}.pn header button[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--azul)}
-.gr{display:flex;gap:4px}.lz{flex:1;position:relative;min-height:0}.lz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-#g1{cursor:crosshair}
-.lec{display:grid;grid-template-columns:repeat(7,auto);gap:2px 18px;justify-content:space-between;padding:6px 14px 10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}.lec b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tip{position:absolute;z-index:3;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:260px}.tip b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.esp{padding:0 14px 10px;font-size:14px;color:var(--mut);display:grid;gap:2px}.esp label{display:flex;gap:12px;align-items:center;white-space:nowrap}.esp b{color:var(--ink)}.esp label span{flex:none;min-width:128px}#g1T{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#serie{font-weight:650;max-width:290px;margin-right:auto}
-.tb{flex:1;overflow:auto;padding:0 10px 8px}.tb table{width:100%;height:100%;border-collapse:separate;border-spacing:2px;font-size:13.5px;font-variant-numeric:tabular-nums}.tb th{font-weight:600;color:var(--mut);text-align:right;padding:0 6px}.tb th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:4px 0;min-height:24px}.tb th[aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.tb th:first-child{text-align:left}.tb td{text-align:right;padding:1px 8px;border-radius:5px;color:#fff;font-weight:600;min-width:52px}.tb tr.sp th{color:var(--ink)}
-.fu{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:1000px){.pres{grid-template-columns:minmax(0,1fr)}.pans{display:block;height:auto}.pn{height:min(620px,78svh)}.mando{padding:8px}.mando .tabs0{display:flex;overflow-x:auto;scrollbar-width:none;width:100%}.mando [role=tab]{flex:none}.cmd{max-width:none;flex-basis:100%}.lec{grid-template-columns:repeat(3,auto)}.pn header .gr{overflow-x:auto;scrollbar-width:none;width:100%}.pn header .gr button{flex:none;min-height:38px}}
-@media(max-width:1000px){#vistas [data-v=panel]{display:none}}@media(max-width:600px){.pres .b{padding:10px 14px}.pres .ex{display:none}#inicio .w{width:calc(100% - 20px)}.pres{padding:0 8px}.pres .b{flex:1}.pres p{font-size:16.5px}}
+:root[data-cielo=dia]{--suave:#EAF3FF}:root{--suave:#0F1830}
+#inicio{position:relative;padding:clamp(30px,4.6vw,64px) 0 0;background:var(--suave);text-align:center;overflow:hidden;transition:background .6s}
+h1{font-size:clamp(38px,5.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:770;text-wrap:balance}
+.frase{font-size:clamp(21px,2.3vw,31px);line-height:1.75;margin:20px auto 0;max-width:34ch;color:var(--mut);text-wrap:balance}
+.frase input,.frase select{font-size:inherit;font-family:inherit;font-weight:700;color:var(--azul);background:var(--bg);border:2px solid transparent;border-radius:14px;height:1.75em;padding:0 .4em;text-align:center;vertical-align:baseline;box-shadow:0 2px 10px rgba(20,60,120,.1);font-variant-numeric:tabular-nums}.frase select{cursor:pointer}.frase :is(input,select):focus{border-color:var(--azul);outline:0}
+#total{display:block;font-size:clamp(52px,9vw,128px);line-height:1.05;letter-spacing:-.045em;font-weight:780;color:var(--verde);margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#total.lar{font-size:clamp(38px,6vw,84px)}
+.rit{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.rit button,.rit label{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 18px;border-radius:99px;border:0;background:none;color:var(--mut);font-size:16px;font-weight:600;cursor:pointer}.rit button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(20,60,120,.12)}.rit input{width:4.2em;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);text-align:center;font-weight:700;font-size:16px}
+.ola{position:relative;height:clamp(230px,31vh,380px);margin-top:8px;touch-action:pan-y;cursor:ew-resize}.ola svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glo{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 16px;box-shadow:0 8px 30px rgba(10,40,90,.18);font-size:15.5px;line-height:1.45;text-align:left;white-space:nowrap}.glo b{font-variant-numeric:tabular-nums}.glo i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:8px}.glo strong{display:block;font-size:14.5px;color:var(--mut);font-weight:600}
+.acc{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:30px 20px 12px;background:var(--bg);transition:background .6s}.acc+p{background:var(--bg);padding:0 20px;transition:background .6s}
+@media(max-width:600px){.frase{line-height:1.95;max-width:none;padding-inline:16px}h1{padding-inline:16px}.acc .b{flex:1}}
 </style>
-<section id="inicio"><div class="w">
-  <div class="pres"><div><h1>Invierte con la historia a la vista</h1><p>Explora 155 años de mercado sin crear una cuenta. Para ver tu cartera, entra con la misma cuenta de la app: son los mismos datos.</p></div>
-    <div class="bs"><a class="b" href="app/" data-entrar><span>Entrar<span class="ex"> a mi terminal</span></span></a><a class="b s" href="#descargar"><span>Descargar<span class="ex"> la app</span></span></a></div></div>
-  <div class="term">
-    <div class="mando"><div class="tabs0" role="tablist" id="vistas"></div>
-      <form class="cmd" id="cmd" autocomplete="off"><input id="orden" aria-label="Comando o búsqueda" placeholder="Escribe un año, CAPE, invertir 250 1985…" spellcheck="false"><div id="sug" hidden></div></form></div>
-    <div class="pans" id="pans">
-      <article class="pn" data-v="grafico"><header><h2 id="g1T"></h2><select id="serie" aria-label="Serie"></select><button type="button" id="log" aria-pressed="true">Logarítmica</button><button type="button" id="med" aria-pressed="false">Medir</button><div class="gr" id="rangos"></div></header><div class="lz"><canvas id="g1" tabindex="0" aria-label="Gráfico histórico. Arrastra para moverte, usa la rueda o pellizca para acercar."></canvas></div><div class="lec" id="lec"></div></article>
-      <article class="pn" data-v="3d"><header><h2>¿Cuánto rindió según cuándo entraste?</h2><button type="button" id="real3" aria-pressed="false">Descontar inflación</button></header><div class="lz" id="z3"><canvas id="g3" aria-label="Superficie 3D del rendimiento anual según el año de entrada y los años invertidos"></canvas><div class="tip" id="t3" hidden></div></div><div class="esp"><label for="h3"><span>Esperando <b id="h3V"></b></span><input type="range" id="h3" min="1" max="40" value="15" style="--c:var(--verde)"></label><span id="h3T"></span></div></article>
-      <article class="pn" data-v="meses"><header><h2>Cada mes desde 1871</h2><span class="mini">Toca un mes para verlo en el gráfico</span></header><div class="lz"><canvas id="g4" aria-label="Mapa de calor con la variación de cada mes"></canvas><div class="tip" id="t4" hidden></div></div></article>
-      <article class="pn" data-v="sectores"><header><h2>Sectores de EE.UU.</h2><span class="mini">Toca un año para ordenar</span></header><div class="tb"><table id="sec"></table></div></article>
-    </div>
-    <div class="fu"><span id="fu1"></span><span>Sectores: Novel Investor, retorno anual con dividendos</span></div>
-  </div>
+<section id="inicio">
+  <h1>Haz crecer tu dinero</h1>
+  <form class="frase" onsubmit="return false">Si invierto <select id="mo" aria-label="Moneda"><option>US$<option>CLP<option>€<option>MXN<option>ARS<option>COP<option>PEN<option>$</select> <input id="cu" inputmode="decimal" value="100" aria-label="Monto por mes"> cada mes durante <input id="an" inputmode="decimal" value="20" aria-label="Años"> años, podría juntar</form>
+  <output id="total" for="cu an mo"></output>
+  <div class="rit" id="rit" role="group" aria-label="Cuánto crece al año"></div>
+  <div class="ola" id="ola"><svg id="olaS" aria-hidden="true"></svg><div class="glo" id="glo"></div></div>
+  <div class="acc"><a class="b" href="app/" data-entrar>Entrar o crear mi cuenta</a><a class="b s" href="#descargar">Descargar la app</a></div>
+  <p class="mini" id="notaH"></p>
+</section>
+
+<!-- ───────── HOY (solo aparece si el puente de precios responde) ───────── -->
+<style>
+#hoy{padding-block:40px 0}.hy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hy div{background:var(--panel);border-radius:22px;padding:20px 22px}.hy span{color:var(--mut);font-size:16px}.hy b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}.hy small{font-size:16px;font-weight:650}
+@media(max-width:800px){.hy{grid-template-columns:1fr 1fr;gap:10px}.hy div{padding:16px}.hy b{font-size:23px}}
+</style>
+<section id="hoy" hidden><div class="w"><div class="hy" id="hy"></div><p class="mini" id="hyN" style="margin-top:12px"></p></div></section>
+
+<!-- ───────── ¿Y SI LA BOLSA CAE? ───────── -->
+<style>
+.cen{text-align:center}.cen .intro{margin-inline:auto}
+.eli{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:30px}.eli button{min-height:48px;padding:8px 22px;border-radius:99px;border:2px solid var(--line);background:none;font-size:17px;font-weight:650;cursor:pointer}.eli button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dic{font-size:clamp(24px,3vw,38px);line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:34px auto 0;max-width:28ch;min-height:3.8em;text-wrap:balance}.dic .r{color:var(--rojo)}.dic .v{color:var(--verde)}
+#cri{width:100%;height:330px;display:block;overflow:visible;margin-top:6px}#cri text{font:600 16px Onest,sans-serif;fill:var(--mut)}
+@media(max-width:600px){#cri{height:250px}.eli button{padding:8px 16px;font-size:16px}}
+</style>
+<section id="caidas"><div class="w cen">
+  <h2>¿Y si la bolsa cae?</h2><p class="intro">Cae de vez en cuando. Toca una crisis y mira qué pasó después.</p>
+  <div class="eli" id="eli"></div><p class="dic" id="dic" aria-live="polite"></p><svg id="cri" role="img" aria-label="Caída y recuperación de la bolsa"></svg>
+</div></section>
+
+<!-- ───────── EL TIEMPO A FAVOR ───────── -->
+<style>
+#tiempo{background:#10357A;color:#fff}#tiempo .intro{color:#D5E3FF}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(34px,7vw,110px);align-items:center}
+.ti .gra{font-size:clamp(26px,3.1vw,40px);line-height:1.22;font-weight:700;letter-spacing:-.02em;margin-top:30px;min-height:2.5em}.ti .gra b{color:#7EE2A8}
+.ti label{display:flex;justify-content:space-between;font-size:18px;margin-top:22px;color:#D5E3FF}.ti label b{color:#fff;font-size:22px}.ti input{--c:#7EE2A8;--line:#31559B}
+#pun{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,1vw,11px)}#pun i{aspect-ratio:1;border-radius:50%;background:#FF7B72;transition:background .35s,transform .35s}#pun .g{background:#7EE2A8}
+.ti .mini{color:#B9CCF2;margin-top:14px}
+@media(max-width:860px){.ti{grid-template-columns:minmax(0,1fr)}#pun{max-width:380px;margin:auto;width:100%}}
+</style>
+<section id="tiempo"><div class="w ti">
+  <div><h2>El tiempo juega a tu favor</h2><p class="gra" id="gra" aria-live="polite"></p><label for="esp"><span>Esperando</span><b id="espV"></b></label><input type="range" id="esp" min="1" max="30" value="10"><p class="mini" id="espN"></p></div>
+  <div id="pun" aria-hidden="true"></div>
 </div></section>
 
 <!-- ───────── LA APP EN 360° ───────── -->
@@ -132,41 +144,16 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 @media(max-width:700px){#esc{height:560px;perspective:1200px}#aro button{width:210px;height:449px;left:-105px;top:-224px}.cap{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;width:calc(100% - 28px);margin:auto}.fl{width:44px;height:44px}}
 </style>
 <section id="app">
-  <div class="w cab"><h2>La app por dentro, en 360°</h2><p class="intro">Gírala completa. Toca la pantalla del frente para verla en grande. La cartera y las empresas son de ejemplo.</p></div>
+  <div class="w cab"><h2>Todo en un solo lugar</h2><p class="intro">Gira la app con el dedo o el mouse. Toca una pantalla para verla en grande.</p></div>
   <div id="esc" tabindex="0" role="group" aria-label="Pantallas de la app. Usa las flechas para girar."><div id="aro"></div></div>
   <div class="cap"><button class="fl" id="ant" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div aria-live="polite"><h3 id="cT"></h3><p id="cP"></p></div><button class="fl" id="sig" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="cta"><a class="b" href="app/" data-entrar>Entrar a mi terminal</a></div>
+  <p class="mini" style="text-align:center;margin-top:18px">Cartera y empresas de ejemplo.</p>
   <dialog id="lupa"><img alt=""></dialog>
 </section>
 
-<!-- ───────── CALCULADORA ───────── -->
-<style>
-.calc{display:grid;grid-template-columns:350px minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:40px;align-items:start}
-.fm{display:grid;gap:14px}.seg2{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--panel)}.seg2 button{min-height:46px;border:0;border-radius:9px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}.seg2 [aria-pressed=true]{background:var(--azul);color:var(--bg)}
-.fm label{display:grid;gap:4px;font-size:15px;color:var(--mut)}.fm label[hidden]{display:none}.fm input,.fm select{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:0 14px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;width:100%;color:var(--ink)}.fm .dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm input:focus{outline:2px solid var(--azul);border-color:transparent}
-#kM{color:var(--rojo);font-size:15px;min-height:0}
-.kr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 26px}.kr div{font-size:15px;color:var(--mut)}.kr b{display:block;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kr .m b{color:var(--verde)}
-.kz{position:relative;height:340px;margin-top:20px}.kz canvas{position:absolute;inset:0;width:100%;height:100%}
-.kt{max-height:270px;overflow:auto;margin-top:18px;border-top:1px solid var(--line)}.kt table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.kt th{position:sticky;top:0;background:var(--bg);text-align:right;padding:10px 8px;color:var(--mut);font-weight:600}.kt td{text-align:right;padding:8px;border-top:1px solid var(--line)}.kt :is(th,td):first-child{text-align:left}
-.kp{display:flex;justify-content:space-between;gap:14px 30px;margin-top:16px;align-items:start}.kp .b{flex:none}
-@media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kp{flex-direction:column}.kt table{font-size:13px}.kt :is(th,td){padding:8px 4px}.kz{height:280px}}
-</style>
-<section id="calculadora"><div class="w">
-  <h2>Calcula tu plan, sin límites</h2><p class="intro">Cualquier monto, cualquier moneda y los años que quieras. Compáralo con lo que pasó de verdad o proyéctalo hacia el futuro.</p>
-  <div class="calc"><form class="fm" id="fm" onsubmit="return false">
-      <div class="seg2" id="modo"><button type="button" data-m="pas" aria-pressed="false">Historia real</button><button type="button" data-m="fut" aria-pressed="true">Hacia el futuro</button></div>
-      <div class="dd"><label for="kI">Monto inicial<input id="kI" inputmode="decimal" value="0"></label><label for="kA">Aporte mensual<input id="kA" inputmode="decimal" value="100"></label></div>
-      <div class="dd"><label for="kG">El aporte sube al año (%)<input id="kG" inputmode="decimal" value="0"></label><label for="kC">Moneda<input id="kC" list="mon" value="US$" maxlength="6"></label></div><datalist id="mon"><option>US$<option>CLP<option>€<option>MXN<option>ARS<option>COP<option>PEN<option>UF</datalist>
-      <div class="dd" data-de="fut"><label for="kN">Años<input id="kN" inputmode="decimal" value="30"></label><label for="kR">Retorno anual (%)<input id="kR" inputmode="decimal" value="8"></label></div>
-      <label for="kF" data-de="fut">Inflación anual (%)<input id="kF" inputmode="decimal" value="3"></label>
-      <div class="dd" data-de="pas"><label for="kD">Desde el año<input id="kD" inputmode="numeric" value="1990"></label><label for="kH">Hasta el año<input id="kH" inputmode="numeric" value="2026"></label></div>
-      <p id="kM" role="status"></p></form>
-    <div><div class="kr" id="kr"></div><div class="kz"><canvas id="g5" aria-label="Crecimiento del plan"></canvas><div class="tip" id="t5" hidden></div></div><div class="kt" tabindex="0" aria-label="Detalle por año"><table id="kt"></table></div><div class="kp"><p class="mini" id="kn"></p><button class="b s" type="button" id="csv">Descargar tabla (CSV)</button></div></div></div>
-</div></section>
-
 <!-- ───────── EN SIMPLE ───────── -->
 <style>
-.con{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;margin-top:44px}
+.con{display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;margin-top:44px}
 .tabs{display:grid;gap:4px;align-content:start}
 .tabs button{min-height:50px;text-align:left;padding:8px 18px;border:0;border-radius:14px;background:none;cursor:pointer;font-size:18px;font-weight:600;color:var(--mut)}
 .tabs button:hover{color:var(--ink)}.tabs button[aria-selected=true]{background:var(--azul);color:var(--bg)}
@@ -178,52 +165,10 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 @media(max-width:820px){.con{grid-template-columns:minmax(0,1fr);gap:18px}.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.tabs button{flex:none;font-size:16px}}
 </style>
 <section id="simple"><div class="w">
-  <h2>Los términos difíciles, en simple</h2>
-  <p class="intro">En la app, cada término técnico tiene un botón que lo explica. Aquí tienes cinco: mueve el control y se entiende solo.</p>
+  <h2>Aprende moviendo el control</h2>
+  <p class="intro">En la app, cada palabra difícil tiene un botón que la explica así.</p>
   <div class="con"><div class="tabs" role="tablist" id="tabs"></div>
     <div class="lab" role="tabpanel"><p id="lT"></p><output id="lO" for="lR"></output><div><label for="lR"><span id="lN"></span><b id="lV"></b></label><input type="range" id="lR"><div class="ext"><span id="lA"></span><span id="lB"></span></div></div></div></div>
-</div></section>
-
-<!-- ───────── PRIVACIDAD ───────── -->
-<style>
-#privado{background:#10357A;color:#fff}
-.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-#privado .intro{color:#D5E3FF}
-.sw{display:inline-flex;padding:5px;border-radius:99px;background:#0A2456;margin-top:28px}
-.sw button{min-height:46px;padding:6px 20px;border:0;border-radius:99px;background:none;color:#D5E3FF;cursor:pointer;font-weight:600}.sw button[aria-pressed=true]{background:#fff;color:#10357A}
-.tar{background:#0B0E14;border-radius:28px;padding:28px}
-.tar header{display:flex;gap:14px;align-items:center}.ava{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2F81F7,#3FB950);display:grid;place-items:center;font-weight:700;font-size:21px}
-.tar header small{display:block;color:#9CC9FF}
-.tot{font-size:42px;font-weight:700;letter-spacing:-.02em;margin:18px 0 2px;line-height:1.1}
-.pos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid #243044}.pos b{font-variant-numeric:tabular-nums;text-align:right}
-.pos i{grid-column:1/-1;height:8px;border-radius:9px;background:#243044;overflow:hidden}.pos i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
-@media(max-width:860px){.pv{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.sw button{padding:6px 13px;font-size:15px}.tar{padding:20px}}
-</style>
-<section id="privado"><div class="w pv">
-  <div><h2>Comparte cómo inviertes, no cuánto tienes</h2>
-    <p class="intro">Tu cartera es privada hasta que tú decidas mostrarla. Y si la muestras, los demás solo ven porcentajes.</p>
-    <div class="sw" id="sw"><button type="button" aria-pressed="true">Lo que ves tú</button><button type="button" aria-pressed="false">Lo que ven otros</button></div></div>
-  <div class="tar"><header><span class="ava">A</span><div><b>Antonia</b><small>@antonia.invierte · ejemplo</small></div></header><p class="tot" id="pT"></p><p style="color:#BCCADB;margin-bottom:16px" id="pS"></p><div id="pL"></div></div>
-</div></section>
-
-<!-- ───────── EMPEZAR ───────── -->
-<style>
-.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
-.pasos svg{width:100%;height:auto;display:block;margin-bottom:20px}
-.pasos p{color:var(--mut);margin-top:8px}
-.men{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;border-top:1px solid var(--line);padding-top:32px}
-.men blockquote{margin:10px 0 0;color:var(--mut);max-width:75ch}
-@media(max-width:760px){.pasos{grid-template-columns:minmax(0,1fr)}.pasos svg{max-width:300px}.men{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="empezar"><div class="w">
-  <h2>Tu cartera lista en tres pasos</h2>
-  <div class="pasos">
-    <div><svg viewBox="0 0 320 170"><rect width="320" height="170" rx="22" fill="var(--panel)"/><path d="M120 34h56l26 26v76a8 8 0 0 1-8 8h-74a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8z" fill="var(--bg)" stroke="var(--azul)" stroke-width="3"/><path d="M176 34v26h26" fill="none" stroke="var(--azul)" stroke-width="3"/><path d="M128 78h58M128 92h58M128 106h38" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><text x="157" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="var(--azul)">CSV</text></svg><h3>Pide tu historial</h3><p>La mayoría de los brókeres y fintech lo entrega. Pídelo en formato CSV.</p></div>
-    <div><svg viewBox="0 0 320 170"><rect width="320" height="170" rx="22" fill="var(--panel)"/><rect x="86" y="28" width="148" height="92" rx="10" fill="#0B0E14" stroke="var(--line)" stroke-width="3"/><path d="M66 128h188l10 14H56z" fill="var(--line)"/><path d="M160 98V56m0 0l-16 16m16-16l16 16" fill="none" stroke="#3FB950" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Toca «Importar»</h3><p>El archivo se lee en tu propio equipo: solo se guardan los números, nunca el archivo.</p></div>
-    <div><svg viewBox="0 0 320 170"><rect width="320" height="170" rx="22" fill="var(--panel)"/><path d="M40 142h240" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><g fill="var(--azul)"><rect x="66" y="112" width="34" height="30"/><rect x="116" y="104" width="34" height="38"/><rect x="166" y="96" width="34" height="46"/><rect x="216" y="90" width="34" height="52"/></g><g fill="var(--verde)"><rect x="66" y="100" width="34" height="12"/><rect x="116" y="82" width="34" height="22"/><rect x="166" y="60" width="34" height="36"/><rect x="216" y="32" width="34" height="58"/></g></svg><h3>Mira tu cartera en vivo</h3><p>Posiciones, costos, dividendos y rentabilidad calculados solos, con precios en vivo.</p></div>
-  </div>
-  <div class="men"><div><h3>¿No sabes cómo pedirlo?</h3><blockquote id="msj">Hola, necesito el historial completo de mi cuenta, desde que la abrí hasta hoy, en formato CSV o Excel: 1) Todos mis depósitos y retiros de dinero (fecha y monto). 2) Todos los movimientos de mi cuenta de inversión: compras, ventas, dividendos, impuestos retenidos y comisiones, con fecha, ticker, cantidad, precio y monto de cada uno. ¡Gracias!</blockquote></div><button class="b s" id="cop" type="button">Copiar mensaje para mi bróker</button></div>
 </div></section>
 
 <!-- ───────── DESCARGA ───────── -->
@@ -238,10 +183,10 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 @media(max-width:900px){.des{grid-template-columns:minmax(0,1fr)}.des a{padding:20px}}
 </style>
 <section id="descargar"><div class="w">
-  <h2>Una cuenta, todos tus equipos</h2>
-  <p class="intro">Gratis, sin publicidad y sin suscripción. Lo que registras en un equipo aparece en los demás.</p>
+  <h2>Empieza gratis</h2>
+  <p class="intro">Una sola cuenta. Lo que anotas en un equipo aparece en los demás.</p>
   <div class="des">
-    <a href="app/" data-fijo><svg viewBox="0 0 24 24" fill="none" stroke="#FFD479" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg><span><b>Navegador</b><small>Sin instalar, también en iPhone</small></span></a>
+    <a href="app/" id="dN0"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD479" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg><span><b>Navegador</b><small>Sin instalar, también en iPhone</small></span></a>
     <a id="dW" href="descargas/VH-Capital-Windows.exe" download><svg viewBox="0 0 24 24" fill="#9CC9FF"><path d="M3 5.4l7.6-1.1v7.2H3zM11.6 4.2L21 2.8v8.7h-9.4zM3 12.5h7.6v7.2L3 18.6zM11.6 12.5H21v8.7l-9.4-1.4z"/></svg><span><b>Windows</b><small id="sW">Instalador de 11,7 MB</small></span></a>
     <a id="dA" href="descargas/VH-Capital-Android.apk" download><svg viewBox="0 0 24 24" fill="#7EE2A8"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M7.4 10.2L5.6 7M16.6 10.2L18.4 7" stroke="#7EE2A8" stroke-width="1.5" stroke-linecap="round"/><circle cx="8.8" cy="14" r="1" fill="#06210D"/><circle cx="15.2" cy="14" r="1" fill="#06210D"/></svg><span><b>Android</b><small id="sA">Archivo APK de 59,6 MB</small></span></a>
   </div>
@@ -262,17 +207,16 @@ footer{padding:34px 0 44px;background:#0B0E14;color:#B3C1D4;font-size:14.5px}foo
 <section id="preguntas"><div class="w pr"><h2>Preguntas que todos hacen</h2><div>
   <details open><summary>¿La web y la app son lo mismo?</summary><p>Sí. Entras con el mismo correo y contraseña, y ves la misma cartera, el mismo aporte y tu misma lista de seguimiento.</p></details>
   <details><summary>¿La app compra o vende por mí?</summary><p>No. Tú operas en tu bróker. V.H. Capital te ayuda a registrar, seguir y entender tu cartera.</p></details>
-  <details><summary>¿Funciona con mi bróker?</summary><p>La importación no depende de un bróker en particular: lee el historial en CSV. También puedes registrar tus compras a mano o usar la plantilla que trae la app.</p></details>
-  <details><summary>¿Qué es el Motor V.H.?</summary><p>Es el asistente de la app. Le preguntas «¿Cómo va mi cartera?» o «¿Qué es el RSI?» y responde con datos del día. Es propio, no usa modelos de IA externos, y aprende de resultados reales y de tus votos solo si das tu permiso.</p></details>
+  <details><summary>¿Cómo cargo lo que ya tengo?</summary><p>Anota tus compras a mano o importa el historial que te entrega tu bróker. Sirve cualquier bróker que lo dé en formato CSV.</p></details>
+  <details><summary>¿Quién puede ver mi cartera?</summary><p>Solo tú. Si decides mostrarla, los demás ven porcentajes, nunca montos.</p></details>
   <details><summary>¿Necesito saber de bolsa?</summary><p>No. La primera vez te recibe una guía de seis pasos, y cada término técnico tiene un botón que lo explica en simple.</p></details>
   <details><summary>¿Hay versión para iPhone?</summary><p>No hay app en la App Store, pero puedes usar la versión web desde Safari con tu misma cuenta. En Compartir, elige «Añadir a inicio» y queda como una app.</p></details>
-  <details><summary>¿Por qué esta página cambia de color?</summary><p>Sigue el horario de Wall Street: es de día cuando la bolsa está abierta y de noche cuando está cerrada. Puedes cambiarlo con el botón de arriba.</p></details>
 </div></div></section>
-<footer><div class="w"><p>V.H. Capital es una herramienta de registro y análisis personal. No entrega asesoría financiera ni ejecuta operaciones. Invertir tiene riesgo y puedes perder dinero.</p><p>© 2026 V.H. Capital, Concepción, Chile · <a href="privacidad.html">Política de privacidad</a></p></div></footer>
+<footer><div class="w"><p>V.H. Capital es una herramienta de registro y análisis personal. No entrega asesoría financiera ni ejecuta operaciones. Invertir tiene riesgo y puedes perder dinero.</p><p>© 2026 V.H. Capital, Concepción, Chile · <a href="avanzado.html">Modo avanzado</a> · <a href="privacidad.html">Política de privacidad</a></p></div></footer>
 
-<script src="three.min.js"></script>
-<script src="datos.js?v=4"></script>
-<script src="web.js?v=4"></script>
-<script src="terminal.js?v=4"></script>
-<script src="calculadora.js?v=4"></script>
+<script src="datos.js?v=5"></script>
+<script src="base.js?v=5"></script>
+<script src="comun.js?v=5"></script>
+<script src="simple.js?v=5"></script>
+<script src="web.js?v=5"></script>
 </body></html>

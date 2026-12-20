@@ -3,9 +3,7 @@
 var calcular;
 {
   const v = id => $('#' + id), C = ['kI', 'kA', 'kG', 'kC', 'kN', 'kR', 'kF', 'kD', 'kH']; let modo = 'fut', R = null;
-  // Entiende 1500, 1.500, 1.500,50 y 1,500.50.
-  const leer = t => { let s = String(t).replace(/[^\d.,\-]/g, ''); const c = s.lastIndexOf(','), p = s.lastIndexOf('.'); if (c >= 0 && p >= 0) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else if (c >= 0) s = (s.match(/,/g).length > 1) ? s.replace(/,/g, '') : s.replace(',', '.'); else if (p >= 0 && /^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return s === '' ? 0 : +s; };
-  const grande = n => { if (!isFinite(n)) return 'más de 10³⁰⁸'; const a = Math.abs(n); if (a >= 1e15) { const e = Math.floor(Math.log10(a)); return num(n / Math.pow(10, e), 2) + ' × 10' + String(e).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); } if (a >= 1e12) return num(n / 1e12, 2) + ' billones'; if (a >= 1e9) return num(n / 1e6) + ' millones'; if (a >= 1e7) return num(n / 1e6, 1) + ' millones'; return num(n, a < 100 ? 2 : 0); }, mon = n => (v('kC').value.trim() || '$') + ' ' + grande(n);
+  const mon = n => (v('kC').value.trim() || '$') + ' ' + grande(n);
   function calcularPlan() {
     const i0 = leer(v('kI').value), a = leer(v('kA').value), g = leer(v('kG').value) / 100; if ([i0, a, g].some(isNaN)) return { e: 'Revisa los montos: usa solo números.' }; const F = []; let val = i0, ap = i0, cuota = a;
     if (modo === 'fut') {

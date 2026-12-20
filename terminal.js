@@ -1,21 +1,4 @@
 'use strict';
-/* ═════════ DATOS: 155 años de mercado, conectados entre paneles ═════════ */
-const A0 = 1871, MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const mesDe = (a, m = 1) => (a - A0) * 12 + m - 1, fecha = i => MES[((i % 12) + 12) % 12] + ' ' + (A0 + Math.floor(i / 12));
-const por = (x, d = 1) => x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + num(Math.abs(x) * 100, d) + ' %', pc = (x, d = 1) => x == null || !isFinite(x) ? '—' : num(x * 100, d).replace('-', '−') + ' %';
-let X = {};
-function preparar(S) {
-  const n = S.p.length, tr = [100], real = [], inf = [], dd = [], dy = []; let d = S.d[0], m = 0;
-  for (let i = 0; i < n; i++) { if (S.d[i] != null) d = S.d[i]; if (i) tr.push(tr[i - 1] * (S.p[i] + d / 12) / S.p[i - 1]); real.push(tr[i] / S.c[i] * S.c[n - 1]); inf.push(i > 11 ? S.c[i] / S.c[i - 12] - 1 : null); m = Math.max(m, tr[i]); dd.push(tr[i] / m - 1); dy.push(d / S.p[i]); }
-  const b = real[0]; X = { n, p: S.p, c: S.c, tr, real: real.map(v => v / b * 100), inf, dd, dy, cape: S.e, tasa: S.r.map(v => v == null ? null : v / 100) };
-}
-const densa = S => Object.fromEntries(Object.entries(S).map(([k, a]) => [k, Array.from(a, v => v === undefined ? null : v)]));
-preparar(densa(COPIA));
-const color = v => getComputedStyle(raiz).getPropertyValue(v).trim();
-// Prepara un lienzo nítido y devuelve su tamaño.
-function lienzo(cv) { const W = cv.clientWidth, H = cv.clientHeight, k = Math.min(devicePixelRatio || 1, 2), g = cv.getContext('2d'); if (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k)) { cv.width = W * k; cv.height = H * k; } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.font = '13px Onest,sans-serif'; return [g, W, H]; }
-const calor = (v, t) => { const k = Math.min(1, Math.abs(v) / t), a = v >= 0 ? [22, 130, 66] : [196, 44, 52], z = raiz.dataset.cielo === 'dia' ? [120, 136, 158] : [44, 56, 78]; return `rgb(${a.map((c, i) => Math.round(z[i] + (c - z[i]) * (.25 + .75 * k))).join()})`; };
-
 /* ═════════ GRÁFICO PRINCIPAL ═════════ */
 const G = (() => {
   const cv = $('#g1'), SER = { tr: ['S&P 500 con dividendos', 1, v => num(v, v < 1000 ? 1 : 0), '--verde'], real: ['S&P 500 descontando inflación', 1, v => num(v, v < 1000 ? 1 : 0), '--verde'], p: ['S&P 500, solo precio', 1, v => num(v, v < 1000 ? 1 : 0), '--azul'], cape: ['CAPE: qué tan cara está la bolsa', 0, v => num(v, 1), '--azul'], tasa: ['Tasa de EE.UU. a 10 años', 0, v => pc(v), '--azul'], inf: ['Inflación anual de EE.UU.', 0, v => pc(v), '--azul'] };
@@ -135,9 +118,4 @@ $('#vistas').innerHTML = VIS.map(([k, n]) => `<button type="button" role="tab" d
 const pie = () => $('#fu1').textContent = `Datos mensuales hasta ${fecha(X.n - 1)}. Fuente: Robert Shiller`;
 G.marcar(); Z.construir(); pie(); mostrar(innerWidth > 1000 ? 'panel' : 'grafico'); Z.iniciar();
 { let an = innerWidth > 1000; const roP = new ResizeObserver(() => { const g = innerWidth > 1000; if (g !== an) { an = g; mostrar(g ? 'panel' : 'grafico'); } else todo(); }); roP.observe($('#pans')); }
-addEventListener('cielo', () => { todo(); Z.construir(); }); document.fonts && document.fonts.ready.then(() => { todo(); Z.construir(); });
-// Versión del mes desde la fuente; si falla o viene incompleta, queda la copia local.
-fetch('https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
-  const f = t.trim().split(/\r?\n/), k = f[0].split(','), col = n => k.indexOf(n), q = [col('SP500'), col('Dividend'), col('Consumer Price Index'), col('Long Interest Rate'), col('PE10')], S = { p: [], d: [], c: [], r: [], e: [] }; if (q.includes(-1) || !f[1].startsWith('1871-01')) return;
-  f.slice(1).forEach(l => { const v = l.split(','); ['p', 'd', 'c', 'r', 'e'].forEach((n, i) => S[n].push(v[q[i]] === '' || v[q[i]] == null ? null : +v[q[i]])); }); if (S.p.length <= X.n || S.p.some(v => !(v > 0)) || S.c.some(v => !(v > 0))) return; preparar(S); G.todo(); M.pintar(); Z.construir(); pie(); dispatchEvent(new Event('datos'));
-}).catch(() => {});
+addEventListener('cielo', () => { todo(); Z.construir(); }); addEventListener('datos', () => { G.todo(); M.pintar(); Z.construir(); pie(); }); document.fonts && document.fonts.ready.then(() => { todo(); Z.construir(); });
