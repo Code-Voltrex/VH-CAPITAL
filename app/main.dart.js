@@ -123429,7 +123429,7 @@ $2(a,b){var s,r,q=null,p=$.b0m().a
 if(p==null||p===$.b0n().a)return B.aC
 s=A.cm(14)
 r=t.p
-return A.cd(q,A.aN(A.b([B.QG,B.bc,A.ca(A.aw(A.b([B.aeM,A.O(p+" \xb7 tienes la 2.0.92",q,q,q,q,B.af,q,q,q)],r),B.y,q,B.h,B.i),1),B.b8,A.fm(B.afV,new A.abL(this.a),q),A.fo(q,q,q,B.QI,q,q,new A.abM(p),q,q,q,"Ahora no",q)],r),B.m,B.h,B.i,0),B.p,q,q,new A.c_(q,q,q,s,q,B.uO,B.a3),q,q,B.Oo,B.Ot,q,q,q)},
+return A.cd(q,A.aN(A.b([B.QG,B.bc,A.ca(A.aw(A.b([B.aeM,A.O(p+" \xb7 tienes la 2.0.93",q,q,q,q,B.af,q,q,q)],r),B.y,q,B.h,B.i),1),B.b8,A.fm(B.afV,new A.abL(this.a),q),A.fo(q,q,q,B.QI,q,q,new A.abM(p),q,q,q,"Ahora no",q)],r),B.m,B.h,B.i,0),B.p,q,q,new A.c_(q,q,q,s,q,B.uO,B.a3),q,q,B.Oo,B.Ot,q,q,q)},
 $S:45}
 A.abL.prototype={
 $0(){return A.aBi(this.a)},
@@ -123463,7 +123463,7 @@ s.d=!1
 s.e=this.b?null:"No se pudo revisar. Comprueba tu conexi\xf3n."},
 $S:0}
 A.aI0.prototype={
-$3(a,b,c){var s=null,r=A.O("Versi\xf3n 2.0.92",s,s,s,s,s,s,s,s),q=this.a
+$3(a,b,c){var s=null,r=A.O("Versi\xf3n 2.0.93",s,s,s,s,s,s,s,s),q=this.a
 if(q.d)q="Buscando\u2026"
 else{q=q.e
 if(q==null)q="La web se actualiza sola"}q=A.O(q,s,s,s,s,s,s,s,s)
