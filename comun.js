@@ -1,12 +1,15 @@
 'use strict';
 /* ═════════ DATOS Y UTILIDADES que comparten la portada y el modo avanzado ═════════ */
-const A0 = 1871, MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const mesDe = (a, m = 1) => (a - A0) * 12 + m - 1, fecha = i => MES[((i % 12) + 12) % 12] + ' ' + (A0 + Math.floor(i / 12));
+const A0 = 1871, MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesDe = (a, m = 1) => (a - A0) * 12 + m - 1, fecha = i => MES[((i % 12) + 12) % 12] + ' de ' + (A0 + Math.floor(i / 12));
 const fijo = (n, d = 2) => n.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
 // Montos exactos: pesos sin centavos (no existen) y el resto con dos decimales.
-const dinero = (v, m = 'US$') => !isFinite(v) || Math.abs(v) >= 1e15 ? m + ' ' + grande(v) : (v < 0 ? '−' : '') + m + ' ' + fijo(Math.abs(v), m === 'CLP' || m === 'COP' || Math.abs(v) >= 1e13 ? 0 : 2);
-const pct2 = x => (Math.abs(x) >= 1e11 ? grande(x * 100) : fijo(x * 100)).replace('-', '−') + ' %';
-const por = (x, d = 2) => x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + fijo(Math.abs(x) * 100, d) + ' %', pc = (x, d = 2) => x == null || !isFinite(x) ? '—' : fijo(x * 100, d).replace('-', '−') + ' %';
+// Monedas: código → [nombre, símbolo, decimales]. En pantalla solo se ven el nombre y el símbolo.
+const MON = { CLP: ['Pesos chilenos', '$', 0], 'US$': ['Dólares', 'US$\u00a0', 2], '€': ['Euros', '€\u00a0', 2], MXN: ['Pesos mexicanos', '$', 2], ARS: ['Pesos argentinos', '$', 2], COP: ['Pesos colombianos', '$', 0], PEN: ['Soles peruanos', 'S/\u00a0', 2], UF: ['Unidades de fomento', 'UF\u00a0', 2], $: ['Otra moneda', '$', 2] };
+const dinero = (v, k = 'US$', [, m, d] = MON[k] || MON.$) => !isFinite(v) || Math.abs(v) >= 1e15 ? m + grande(v) : (v < 0 ? '−' : '') + m + fijo(Math.abs(v), Math.abs(v) >= 1e13 ? 0 : d);
+const opciones = L => L.map(k => `<option value="${k}">${MON[k][0]}</option>`).join('');
+const pct2 = x => (Math.abs(x) >= 1e11 ? grande(x * 100) : fijo(x * 100)).replace('-', '−') + '\u00a0%';
+const por = (x, d = 2) => x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + fijo(Math.abs(x) * 100, d) + '\u00a0%', pc = (x, d = 2) => x == null || !isFinite(x) ? '—' : fijo(x * 100, d).replace('-', '−') + '\u00a0%';
 let X = {};
 function preparar(S) {
   const n = S.p.length, tr = [100], real = [], inf = [], dd = [], dy = []; let d = S.d[0], m = 0;

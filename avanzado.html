@@ -89,27 +89,27 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 .pn header button,.pn header select{min-height:32px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;color:var(--mut)}.pn header select{color:var(--ink);background:var(--panel)}.pn header button:hover{color:var(--ink)}.pn header button[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--azul)}
 .gr{display:flex;gap:4px}.lz{flex:1;position:relative;min-height:0}.lz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #g1{cursor:crosshair}
-.lec{display:grid;grid-template-columns:repeat(7,auto);gap:2px 18px;justify-content:space-between;padding:6px 14px 10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}.lec b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lec{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:6px 14px 10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}.lec b{display:block;font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tip{position:absolute;z-index:3;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:260px}.tip b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
 .esp{padding:0 14px 10px;font-size:14px;color:var(--mut);display:grid;gap:2px}.esp label{display:flex;gap:12px;align-items:center;white-space:nowrap}.esp b{color:var(--ink)}.esp label span{flex:none;min-width:128px}#g1T{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#serie{font-weight:650;max-width:290px;margin-right:auto}
 .tb{flex:1;overflow:auto;padding:0 10px 8px}.tb table{width:100%;height:100%;border-collapse:separate;border-spacing:2px;font-size:13.5px;font-variant-numeric:tabular-nums}.tb th{font-weight:600;color:var(--mut);text-align:right;padding:0 6px}.tb th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:4px 0;min-height:24px}.tb th[aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.tb th:first-child{text-align:left}.tb td{text-align:right;padding:1px 8px;border-radius:5px;color:#fff;font-weight:600;min-width:52px}.tb tr.sp th{color:var(--ink)}
 .fu{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:1000px){.pres{grid-template-columns:minmax(0,1fr)}.pans{display:block;height:auto}.pn{height:min(620px,78svh)}.mando{padding:8px}.mando .tabs0{display:flex;overflow-x:auto;scrollbar-width:none;width:100%}.mando [role=tab]{flex:none}.cmd{max-width:none;flex-basis:100%}.lec{grid-template-columns:repeat(3,auto)}.pn header .gr{overflow-x:auto;scrollbar-width:none;width:100%}.pn header .gr button{flex:none;min-height:38px}}
+@media(max-width:1000px){.pres{grid-template-columns:minmax(0,1fr)}.pans{display:block;height:auto}.pn{height:min(620px,78svh)}.mando{padding:8px}.mando .tabs0{display:flex;overflow-x:auto;scrollbar-width:none;width:100%}.mando [role=tab]{flex:none}.cmd{max-width:none;flex-basis:100%}.lec{justify-content:flex-start}.pn header .gr{overflow-x:auto;scrollbar-width:none;width:100%}.pn header .gr button{flex:none;min-height:38px}}
 @media(max-width:1000px){#vistas [data-v=panel]{display:none}}@media(max-width:600px){.pres .b{padding:10px 14px}.pres .ex{display:none}#inicio .w{width:calc(100% - 20px)}.pres{padding:0 8px}.pres .b{flex:1}.pres p{font-size:16.5px}}
 </style>
 <section id="inicio"><div class="w">
-  <div class="pres"><div><h1>Modo avanzado</h1><p>155 años de mercado para quien quiere mirar el detalle.</p></div>
-    <div class="bs"><a class="b" href="app/" data-entrar><span>Entrar<span class="ex"> a mi terminal</span></span></a><a class="b s" href="index.html#descargar"><span>Descargar<span class="ex"> la app</span></span></a></div></div>
+  <div class="pres"><div><h1>Modo avanzado</h1><p>La historia de la bolsa de Estados Unidos desde 1871, para quien quiere mirar el detalle.</p></div>
+    <div class="bs"><a class="b" href="app/" data-entrar><span>Entrar<span class="ex"> a mi cuenta</span></span></a><a class="b s" href="index.html#descargar"><span>Descargar<span class="ex"> la app</span></span></a></div></div>
   <div class="term">
     <div class="mando"><div class="tabs0" role="tablist" id="vistas"></div>
-      <form class="cmd" id="cmd" autocomplete="off"><input id="orden" aria-label="Comando o búsqueda" placeholder="Escribe un año, CAPE, invertir 250 1985…" spellcheck="false"><div id="sug" hidden></div></form></div>
+      <form class="cmd" id="cmd" autocomplete="off"><input id="orden" aria-label="Comando o búsqueda" placeholder="Escribe un año o una palabra, como inflación" spellcheck="false"><div id="sug" hidden></div></form></div>
     <div class="pans" id="pans">
       <article class="pn" data-v="grafico"><header><h2 id="g1T"></h2><select id="serie" aria-label="Serie"></select><button type="button" id="log" aria-pressed="true">Logarítmica</button><button type="button" id="med" aria-pressed="false">Medir</button><div class="gr" id="rangos"></div></header><div class="lz"><canvas id="g1" tabindex="0" aria-label="Gráfico histórico. Arrastra para moverte, usa la rueda o pellizca para acercar."></canvas></div><div class="lec" id="lec"></div></article>
       <article class="pn" data-v="3d"><header><h2>¿Cuánto rindió según cuándo entraste?</h2><button type="button" id="real3" aria-pressed="false">Descontar inflación</button></header><div class="lz" id="z3"><canvas id="g3" aria-label="Superficie 3D del rendimiento anual según el año de entrada y los años invertidos"></canvas><div class="tip" id="t3" hidden></div></div><div class="esp"><label for="h3"><span>Esperando <b id="h3V"></b></span><input type="range" id="h3" min="1" max="40" value="15" style="--c:var(--verde)"></label><span id="h3T"></span></div></article>
       <article class="pn" data-v="meses"><header><h2>Cada mes desde 1871</h2><span class="mini">Toca un mes para verlo en el gráfico</span></header><div class="lz"><canvas id="g4" aria-label="Mapa de calor con la variación de cada mes"></canvas><div class="tip" id="t4" hidden></div></div></article>
-      <article class="pn" data-v="sectores"><header><h2>Sectores de EE.UU.</h2><span class="mini">Toca un año para ordenar</span></header><div class="tb"><table id="sec"></table></div></article>
+      <article class="pn" data-v="sectores"><header><h2>Sectores de Estados Unidos</h2><span class="mini">En porcentaje. Toca un año para ordenar</span></header><div class="tb"><table id="sec"></table></div></article>
     </div>
-    <div class="fu"><span id="fu1"></span><span>Sectores: Novel Investor, retorno anual con dividendos</span></div>
+    <div class="fu"><span id="fu1"></span><span>Sectores: rendimiento anual con dividendos. Fuente: Novel Investor</span></div>
   </div>
 </div></section>
 
@@ -117,7 +117,7 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 <style>
 .calc{display:grid;grid-template-columns:350px minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:40px;align-items:start}
 .fm{display:grid;gap:14px}.seg2{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--panel)}.seg2 button{min-height:46px;border:0;border-radius:9px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}.seg2 [aria-pressed=true]{background:var(--azul);color:var(--bg)}
-.fm label{display:grid;gap:4px;font-size:15px;color:var(--mut)}.fm label[hidden]{display:none}.fm input,.fm select{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:0 14px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;width:100%;color:var(--ink)}.fm .dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm input:focus{outline:2px solid var(--azul);border-color:transparent}
+.fm label{display:grid;gap:4px;font-size:15px;color:var(--mut)}.fm label[hidden]{display:none}.fm input,.fm select{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);padding:0 14px;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;width:100%;color:var(--ink)}.fm select{font-size:15.5px;padding:0 6px}.fm .dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm input:focus{outline:2px solid var(--azul);border-color:transparent}
 #kM{color:var(--rojo);font-size:15px;min-height:0}
 .kr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 26px}.kr div{font-size:15px;color:var(--mut)}.kr b{display:block;font-size:clamp(19px,1.7vw,25px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kr .m b{color:var(--verde)}
 .kz{position:relative;height:340px;margin-top:20px}.kz canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -126,16 +126,16 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 @media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kp{flex-direction:column}.kt table{font-size:13px}.kt :is(th,td){padding:8px 4px}.kz{height:280px}}
 </style>
 <section id="calculadora"><div class="w">
-  <h2>Calcula tu plan, sin límites</h2><p class="intro">Cualquier monto, cualquier moneda y los años que quieras. Compáralo con lo que pasó de verdad o proyéctalo hacia el futuro.</p>
+  <h2>Calcula tu plan, sin límites</h2><p class="intro">Cualquier monto, cualquier moneda y los años que quieras. Compáralo con lo que pasó de verdad o estima el futuro.</p>
   <div class="calc"><form class="fm" id="fm" onsubmit="return false">
       <div class="seg2" id="modo"><button type="button" data-m="pas" aria-pressed="false">Historia real</button><button type="button" data-m="fut" aria-pressed="true">Hacia el futuro</button></div>
       <div class="dd"><label for="kI">Monto inicial<input id="kI" inputmode="decimal" value="0"></label><label for="kA">Aporte mensual<input id="kA" inputmode="decimal" value="100"></label></div>
-      <div class="dd"><label for="kG">El aporte sube al año (%)<input id="kG" inputmode="decimal" value="0"></label><label for="kC">Moneda<input id="kC" list="mon" value="US$" maxlength="6"></label></div><datalist id="mon"><option>US$<option>CLP<option>€<option>MXN<option>ARS<option>COP<option>PEN<option>UF</datalist>
-      <div class="dd" data-de="fut"><label for="kN">Años<input id="kN" inputmode="decimal" value="30"></label><label for="kR">Retorno anual (%)<input id="kR" inputmode="decimal" value="8"></label></div>
-      <label for="kF" data-de="fut">Inflación anual (%)<input id="kF" inputmode="decimal" value="3"></label>
+      <div class="dd"><label for="kG">Cuánto sube tu aporte cada año (%)<input id="kG" inputmode="decimal" value="0"></label><label for="kC">Moneda<select id="kC"></select></label></div>
+      <div class="dd" data-de="fut"><label for="kN">Años<input id="kN" inputmode="decimal" value="30"></label><label for="kR">Rendimiento al año (%)<input id="kR" inputmode="decimal" value="8"></label></div>
+      <label for="kF" data-de="fut">Inflación al año (%)<input id="kF" inputmode="decimal" value="3"></label>
       <div class="dd" data-de="pas"><label for="kD">Desde el año<input id="kD" inputmode="numeric" value="1990"></label><label for="kH">Hasta el año<input id="kH" inputmode="numeric" value="2026"></label></div>
       <p id="kM" role="status"></p></form>
-    <div><div class="kr" id="kr"></div><div class="kz"><canvas id="g5" aria-label="Crecimiento del plan"></canvas><div class="tip" id="t5" hidden></div></div><div class="kt" tabindex="0" aria-label="Detalle por año"><table id="kt"></table></div><div class="kp"><p class="mini" id="kn"></p><button class="b s" type="button" id="csv">Descargar tabla (CSV)</button></div></div></div>
+    <div><div class="kr" id="kr"></div><div class="kz"><canvas id="g5" aria-label="Crecimiento del plan"></canvas><div class="tip" id="t5" hidden></div></div><div class="kt" tabindex="0" aria-label="Detalle por año"><table id="kt"></table></div><div class="kp"><p class="mini" id="kn"></p><button class="b s" type="button" id="csv">Descargar tabla</button></div></div></div>
 </div></section>
 
 <footer><div class="w"><p>V.H. Capital es una herramienta de registro y análisis personal. No entrega asesoría financiera ni ejecuta operaciones. Invertir tiene riesgo y puedes perder dinero.</p><p>© 2026 V.H. Capital, Concepción, Chile · <a href="privacidad.html">Política de privacidad</a></p></div></footer>
@@ -143,7 +143,7 @@ h1{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.032em;font-w
 <script src="three.min.js"></script>
 <script src="datos.js?v=6"></script>
 <script src="base.js?v=6"></script>
-<script src="comun.js?v=7"></script>
-<script src="terminal.js?v=6"></script>
-<script src="calculadora.js?v=6"></script>
+<script src="comun.js?v=9"></script>
+<script src="terminal.js?v=9"></script>
+<script src="calculadora.js?v=7"></script>
 </body></html>
