@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V.H. Capital · Haz crecer tu dinero</title>
-<meta name="description" content="App gratuita para invertir a largo plazo sin enredos. En el navegador, Windows y Android.">
-<meta property="og:title" content="V.H. Capital · Haz crecer tu dinero">
+<title>V.H. Capital · Tus inversiones, claras</title>
+<meta name="description" content="App gratuita para ver cuánto tienes, cuánto has ganado y cuánto podrías juntar con tus inversiones. En el navegador, Windows y Android.">
+<meta property="og:title" content="V.H. Capital · Tus inversiones, claras">
 <meta property="og:description" content="Mira cuánto podrías juntar y sigue tus inversiones de forma simple. Gratis.">
 <meta property="og:image" content="https://code-voltrex.github.io/VH-CAPITAL/capturas/portada.jpg">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="icono.png">
-<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=2">
 <noscript><style>.pag{display:block!important;grid-area:auto!important}</style></noscript>
 </head>
 <body>
@@ -26,31 +26,44 @@
 
 <main id="main">
 
-<section class="pag ver" id="v-inicio" data-t="Haz crecer tu dinero">
-  <canvas id="mar" tabindex="0" role="img" aria-label="Crecimiento de la bolsa de EE.UU. desde 1871. Usa las flechas para cambiar el año."></canvas><div id="anio" aria-hidden="true"></div>
-  <div class="w he"><h1 tabindex="-1">Haz crecer<br>tu dinero</h1>
-    <p class="fr">US$ 100 puestos en la bolsa en <b id="heA"></b> hoy serían <span id="hoyV"></span></p>
-    <div class="bs"><a class="b" href="app/" data-entrar>Crear mi cuenta gratis</a><a class="b s" href="#simulador">Probar con mis números</a></div></div>
-  <div class="cin"><div class="w"><div class="hy" id="hy"></div><p class="mini" id="hyN">Mueve el mouse o el dedo sobre la curva para cambiar el año. S&amp;P 500 con dividendos, sin impuestos ni inflación.</p></div></div>
+<section class="pag ver" id="v-inicio" data-t="Tus inversiones, claras">
+  <canvas id="mar" aria-hidden="true"></canvas>
+  <div class="w he">
+    <div class="tx"><h1 tabindex="-1">Tus inversiones, <em>claras</em></h1>
+      <p class="sub">Anota lo que compras en tu bróker y V.H. Capital te muestra cuánto tienes, cuánto has ganado y cuánto podrías juntar.</p>
+      <div class="bs"><a class="b" href="app/" data-entrar>Crear mi cuenta gratis</a><a class="b s" href="#simulador">¿Cuánto podría juntar?</a></div>
+      <p class="mini" style="margin-top:16px">Gratis y sin publicidad. En el navegador, Windows y Android.</p></div>
+    <div class="fo"><div class="tel" id="tel"><img id="tA" src="capturas/inicio.jpg?v=2" alt="Pantalla de la app con una cartera de ejemplo" width="659" height="1408"><img id="tB" alt="" width="659" height="1408"></div>
+      <div class="pr" id="pr" role="group" aria-label="Mira qué responde la app"></div></div>
+  </div>
 </section>
 
-<section class="pag" id="v-simulador" data-t="Simulador"><div class="w dos">
-  <div><h2 tabindex="-1">¿Cuánto podrías juntar?</h2>
-    <form class="frase" onsubmit="return false">Invierto <select id="mo" aria-label="Moneda"><option>US$<option>CLP<option>€<option>MXN<option>ARS<option>COP<option>PEN<option>$</select> <input id="cu" inputmode="decimal" value="100" aria-label="Monto por mes"> cada mes durante <input id="an" inputmode="decimal" value="20" aria-label="Años"> años y podría juntar</form>
-    <output id="total" for="cu an mo"></output>
-    <p class="ley" id="ley"></p><div class="eli" id="rit" role="group" aria-label="Cuánto crece al año"></div></div>
-  <div><div class="gra" id="gSim"></div><p class="mini" id="notaH" style="margin-top:14px"></p></div>
+<section class="pag" id="v-simulador" data-t="¿Cuánto podrías juntar?"><div class="w sim">
+  <form class="preg" onsubmit="return false"><h2 tabindex="-1">¿Cuánto podrías juntar?</h2>
+    <p class="q"><b>1</b>¿Para qué quieres invertir?</p><div class="met" id="met" role="group" aria-label="Meta"><button type="button" data-k="viaje" data-n="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2.5L18 7l-6.5 8L14 20z"/></svg>Un viaje</button><button type="button" data-k="auto" data-n="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2.2-5.2A2 2 0 0 1 7 5.6h10a2 2 0 0 1 1.8 1.2L21 12v4zM3 16v2.5h3V16M18 16v2.5h3V16M7 12h.01M17 12h.01"/></svg>Un auto</button><button type="button" data-k="casa" data-n="10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>Una casa</button><button type="button" data-k="estudios" data-n="15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.6 8.500 2.600 12 0v-5.500"/></svg>Estudios</button><button type="button" data-k="retiro" data-n="30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/></svg>Mi jubilación</button></div>
+    <p class="q"><b>2</b><label for="cu">¿Cuánto puedes poner al mes?</label></p><div class="num"><select id="mo" aria-label="Moneda"><option>CLP<option>US$<option>€<option>MXN<option>ARS<option>COP<option>PEN<option>$</select><input id="cu" inputmode="decimal" value="50.000"><button type="button" data-c="-1" aria-label="Poner menos">−</button><button type="button" data-c="1" aria-label="Poner más">+</button></div>
+    <p class="q"><b>3</b><label for="an">¿Por cuántos años?</label></p><div class="num"><input id="an" inputmode="decimal" value="10"><span>años</span><button type="button" data-a="-1" aria-label="Un año menos">−</button><button type="button" data-a="1" aria-label="Un año más">+</button></div>
+  </form>
+  <div class="resu">
+    <p class="sub" id="rT" style="margin:0"></p><output id="total" for="cu an mo"></output>
+    <div class="reg" id="reg" aria-hidden="true"><i></i><i></i></div>
+    <div class="ley" id="ley" aria-live="polite"></div>
+    <div class="cols" id="cols" role="group" aria-label="Tu dinero año a año"></div>
+    <p class="cuad" id="cuad" aria-live="polite"></p>
+    <div class="esc" id="esce" role="group" aria-label="Según cómo le vaya a la bolsa"></div>
+    <p class="mini" id="notaH"></p>
+  </div>
 </div></section>
 
 <section class="pag" id="v-empresas" data-t="Empresas"><div class="w dos">
   <div><h2 tabindex="-1">Empresas que ya conoces</h2><p class="sub">Toca hasta 3 logos y compáralas.</p><div class="emp" id="emp"></div><div class="eli" id="emR" role="group" aria-label="Período"></div></div>
-  <div><p class="sub" id="emF" style="margin:0 0 14px"></p><div class="res" id="res" aria-live="polite"></div><div class="gra" id="gEmp" style="height:clamp(280px,46vh,470px)"></div>
+  <div><p class="frase" id="emL" style="margin:0 0 10px">Si hubieras puesto <label>US$ <input id="emM" inputmode="decimal" value="1.000" aria-label="Monto en dólares"></label> en cada una <span id="emF"></span>, hoy tendrías:</p><div class="res" id="res" aria-live="polite"></div><div class="gra" id="gEmp" style="height:clamp(280px,46vh,470px)"></div>
     <p class="mini" style="margin-top:12px">Con dividendos, sin impuestos. Son ejemplos, no recomendaciones. Precios de Yahoo Finance. Las marcas pertenecen a sus dueños.</p></div>
 </div></section>
 
 <section class="pag" id="v-bolsa" data-t="La bolsa"><div class="w">
-  <div class="cab"><h2 tabindex="-1">La bolsa, sin miedo</h2><div class="seg" id="bSeg" role="group" aria-label="Elige qué ver"><button type="button" data-b="caidas">Las caídas</button><button type="button" data-b="tiempo">El tiempo</button></div></div>
-  <div id="b-caidas"><div class="eli" id="eli" role="group" aria-label="Crisis"></div><p class="dic" id="dic" aria-live="polite"></p><div class="gra" id="gCri" style="height:clamp(280px,44vh,450px)"></div></div>
+  <div class="cab"><h2 tabindex="-1">La bolsa, sin miedo</h2><div class="seg" id="bSeg" role="group" aria-label="Elige qué ver"><button type="button" data-b="hoy">Hoy</button><button type="button" data-b="caidas">Las caídas</button><button type="button" data-b="tiempo">El tiempo</button></div></div>
+  <div id="b-hoy" hidden><div class="hy" id="hy"></div><p class="mini" id="hyN" style="margin-top:18px"></p></div><div id="b-caidas"><div class="eli" id="eli" role="group" aria-label="Crisis"></div><p class="dic" id="dic" aria-live="polite"></p><p class="sub" style="margin:0 0 8px" id="criF">Imagina que tenías US$ 1.000,00 justo antes de la caída. Así cambió ese dinero:</p><div class="gra" id="gCri" style="height:clamp(280px,44vh,450px)"></div></div>
   <div id="b-tiempo" class="dos" hidden><div class="rg"><p class="dic" id="gana" aria-live="polite" style="min-height:3.7em"></p><label for="esp"><span>Tiempo invertido</span><b id="espV"></b></label><input type="range" id="esp" min="1" max="30" value="10" style="--c:#3FB950"><p class="mini" id="espN" style="margin-top:14px"></p></div><div id="pun" aria-hidden="true"></div></div>
   <p class="mini" style="margin-top:20px">Datos reales del S&amp;P 500 con dividendos desde 1871 (Robert Shiller). <a class="a" href="avanzado.html">Abrir el modo avanzado</a></p>
 </div></section>
@@ -94,5 +107,5 @@
 
 </main>
 <footer class="pie"><div class="w"><p>Herramienta de registro y análisis personal. No entrega asesoría financiera. Invertir tiene riesgo y puedes perder dinero.</p><p>© 2026 V.H. Capital, Concepción, Chile · <a href="privacidad.html">Privacidad</a></p></div></footer>
-<script src="datos.js?v=6"></script><script src="base.js?v=6"></script><script src="comun.js?v=6"></script><script src="grafico.js?v=1"></script><script src="vistas.js?v=1"></script>
+<script src="datos.js?v=6"></script><script src="base.js?v=6"></script><script src="comun.js?v=7"></script><script src="grafico.js?v=2"></script><script src="vistas.js?v=2"></script>
 </body></html>
