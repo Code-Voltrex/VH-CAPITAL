@@ -63,7 +63,7 @@
     sel = i; [...$('#emp').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const [t, n] = E[i];
     return traer(t).then(() => { if (sel !== i) return; const l = G[t], v = l[l.length - 1][1] / l[0][1] * 1000; $('#eDic').innerHTML = `En ${n} hoy tendrías <span class="${v >= 1000 ? 'v' : 'r'}">US$ ${num(v)}</span>.`; cancelAnimationFrame(raf); if (quieto || !an || document.hidden) { f = 1; return pintar(); } let t0; (function g(m) { t0 ??= m; f = Math.min(1, (m - t0) / 900); pintar(); if (f < 1) raf = requestAnimationFrame(g); })(performance.now()); }).catch(() => { if (sel === i && i) $('#eDic').textContent = 'No pudimos traer ese dato. Toca otra empresa.'; else if (!i) throw 0; });
   }
-  $('#emp').innerHTML = E.map(([t, n], i) => `<button type="button" data-i="${i}" aria-label="${n}" title="${n}"><img alt="" loading="lazy" src="${B}?img=${encodeURIComponent('https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/' + t + '.png')}"></button>`).join('');
+  $('#emp').innerHTML = E.map(([t, n], i) => `<button type="button" data-i="${i}" aria-label="${n}" title="${n}"><img alt="" loading="lazy" src="${B}?img=${encodeURIComponent(t === 'GOOGL' ? 'https://financialmodelingprep.com/image-stock/GOOGL.png' : 'https://static2.finnhub.io/file/publicdatany/finnhubimage/stock_logo/' + t + '.png')}"></button>`).join('');
   $('#emp').querySelectorAll('img').forEach((m, i) => m.onerror = () => { m.replaceWith(E[i][1]); });
   $('#emp').onclick = e => { const b = e.target.closest('button'); if (b) abrir(+b.dataset.i); };
   // La sección aparece solo si el servidor responde.
