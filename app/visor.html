@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>V.H. Capital · Visor</title><link rel="icon" type="image/png" href="favicon.png">
+<style>
+html,body{margin:0;background:#0B0E14;color:#BCCADB;font:15px system-ui,"Segoe UI",Roboto,sans-serif}
+#c{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;box-sizing:border-box}
+#c img{width:220px}#c i{width:34px;height:34px;border:3px solid #243044;border-top-color:#3FB950;border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}a{color:#3FB950}
+#pdf{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}#pdf canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 14px #0008}
+#xl{padding:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tabs button{background:#141925;color:#BCCADB;border:1px solid #243044;border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}
+.tabs button.on{background:#3FB950;color:#0B0E14;border-color:#3FB950;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}.bar a{background:#3FB950;color:#0B0E14;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:10px}
+.nota{color:#7D8CA3;font-size:13px}.hoja{overflow:auto;border:1px solid #243044;border-radius:10px;background:#141925}
+.hoja table{border-collapse:collapse;font-size:13px}.hoja td{border:1px solid #1E2838;padding:4px 8px;white-space:nowrap;color:#D6E0EC}
+.hoja tr:first-child td{background:#1B2333;font-weight:700}
+</style></head>
+<body><div id="c"><img src="logo.png" alt="V.H. Capital"><i id="r"></i><p id="m">Abriendo el archivo…</p></div>
+<script>
+// Visor de los análisis completos de V.H. Capital, dentro de la app y de la web (sin abrir otra pestaña).
+// Solo abre enlaces firmados del bucket privado «analisis» de Supabase, que la app entrega a usuarios con sesión iniciada y que vencen en una hora.
+// Informe interactivo (.html comprimido), PDF (con PDF.js) y Excel (vista previa con SheetJS y botón de descarga).
+// El enlace va después del «#»: no viaja al servidor.
+const msj = (t) => { document.getElementById('r')?.remove(); document.getElementById('m').innerHTML = t; };
+const VOLVER = 'Vuelve a abrirlo desde la app o la web con tu sesión iniciada.';
+const cargar = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+(async () => {
+  const p = new URLSearchParams(location.hash.slice(1)), u = p.get('u') || '';
+  if (p.get('t')) document.title = 'V.H. Capital · ' + p.get('t');
+  const PERMITIDO = 'https://zwqejyxzgpjrubewletw.supabase.co/storage/v1/object/sign/analisis/';
+  if (!u.startsWith(PERMITIDO)) return msj('Este visor solo abre archivos de V.H. Capital. ' + VOLVER);
+  history.replaceState(null, '', location.pathname);   // el enlace firmado no queda en la barra ni en el historial
+  const ruta = decodeURIComponent(new URL(u).pathname);
+  try {
+    const r = await fetch(u);
+    if (!r.ok) return msj('El enlace venció o ya no es válido (duran una hora). ' + VOLVER);
+    if (ruta.endsWith('.gz')) {
+      const html = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+      document.open(); document.write(html); document.close(); return;
+    }
+    const datos = await r.arrayBuffer();
+    if (ruta.endsWith('.pdf')) {
+      await cargar('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+      const doc = await pdfjsLib.getDocument({ data: datos }).promise;
+      document.body.innerHTML = '<div id="pdf"></div>';
+      const caja = document.getElementById('pdf'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let i = 1; i <= doc.numPages; i++) {
+        const pag = await doc.getPage(i), v0 = pag.getViewport({ scale: 1 });
+        const esc = Math.min(1100, window.innerWidth - 24) / v0.width, v = pag.getViewport({ scale: esc * dpr });
+        const cv = document.createElement('canvas'); cv.width = v.width; cv.height = v.height; cv.style.width = (v.width / dpr) + 'px';
+        caja.appendChild(cv); await pag.render({ canvasContext: cv.getContext('2d'), viewport: v }).promise;
+      }
+      return;
+    }
+    if (ruta.endsWith('.xlsx')) {
+      await cargar('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+      const wb = XLSX.read(datos, { type: 'array' }), nombre = ruta.split('/').pop();
+      document.body.innerHTML = '<div id="xl"><div class="bar"><a id="d">Descargar Excel</a><span class="nota">Vista previa de los datos de cada hoja. Los gráficos, colores y fórmulas se ven al abrir el Excel descargado.</span></div><div class="tabs" id="t"></div><div class="hoja" id="h"></div></div>';
+      const d = document.getElementById('d'); d.href = u + '&download=' + encodeURIComponent(nombre); d.setAttribute('download', nombre);
+      const ver = (n) => {
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.textContent === n));
+        document.getElementById('h').innerHTML = XLSX.utils.sheet_to_html(wb.Sheets[n], { header: '', footer: '' });
+      };
+      for (const n of wb.SheetNames) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => ver(n); document.getElementById('t').appendChild(b); }
+      ver(wb.SheetNames[0]); return;
+    }
+    msj('Este tipo de archivo no se puede mostrar aquí.');
+  } catch (e) {
+    msj('No se pudo abrir el archivo. Revisa tu conexión. ' + VOLVER);
+  }
+})();
+</script></body></html>
