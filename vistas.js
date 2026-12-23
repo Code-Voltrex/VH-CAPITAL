@@ -200,3 +200,16 @@ fetch(PUENTE + '?hoy=1').then(r => r.ok ? r.json() : Promise.reject()).then(j =>
 }).catch(() => { $('#hyN').textContent = 'No pudimos traer los precios de hoy. Vuelve a abrir la página en un momento.'; });
 try { if (localStorage.getItem('flutter.vh_mantener') === '"1"' && localStorage.getItem('sb-zwqejyxzgpjrubewletw-auth-token')) document.querySelectorAll('[data-entrar]').forEach(b => b.textContent = b.closest('.top') ? 'Mi cartera' : 'Abrir mi cartera'); } catch (_) {}
 addEventListener('hashchange', () => mostrar()); mostrar(true);
+
+/* ═════════ LISTA DE ESPERA ═════════ */
+{
+  const F = $('#esF'), C = $('#esC'), S = $('#esS'), base = S.innerHTML, L = 'https://zwqejyxzgpjrubewletw.supabase.co/rest/v1/rpc/vh_anotarme', K = 'sb_publishable_F_jugEq-p2L9fYUs-nTfQg_CCW33lex'; let correo = '';
+  const manda = d => fetch(L, { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(r => { if (!r.ok) throw 0; });
+  F.onsubmit = e => {
+    e.preventDefault(); correo = C.value.trim(); if (!C.checkValidity() || !/\.[^.@\s]+$/.test(correo)) { S.textContent = 'Revisa tu correo: parece incompleto.'; C.focus(); return; }
+    const b = F.querySelector('button'); b.disabled = true; S.textContent = 'Anotando…';
+    manda({ p_correo: correo }).then(() => { F.hidden = true; $('#esQ').hidden = false; S.innerHTML = base; }).catch(() => { S.textContent = 'No pudimos anotarte. Revisa tu conexión y vuelve a intentarlo.'; }).finally(() => { b.disabled = false; });
+  };
+  $('#esO').innerHTML = [['planilla', 'En una planilla'], ['app', 'En la app de mi bróker'], ['brokers', 'En varios brókers'], ['nada', 'No llevo registro']].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
+  $('#esO').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#esQ').innerHTML = '<p>Gracias. Te escribiremos cuando abra.</p>'; manda({ p_correo: correo, p_como: b.dataset.k }).catch(() => {}); };
+}

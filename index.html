@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://code-voltrex.github.io/VH-CAPITAL/capturas/portada.jpg">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icono.png">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 <noscript><style>.pag{display:block!important;grid-area:auto!important}</style></noscript>
 </head>
 <body>
@@ -31,8 +31,9 @@
   <div class="w he">
     <div class="tx"><h1 tabindex="-1">Tus inversiones, <em>claras</em></h1>
       <p class="sub">Anota lo que compras en tu bróker y V.H. Capital te muestra cuánto tienes, cuánto has ganado y cuánto podrías juntar.</p>
-      <div class="bs"><a class="b" href="app/" data-entrar>Entrar a mi cuenta</a><a class="b s" href="#simulador">¿Cuánto podría juntar?</a></div>
-      <p class="mini" style="margin-top:16px">En desarrollo: por ahora, las cuentas nuevas son solo con invitación. En el navegador, Windows y Android.</p></div>
+      <form class="esp" id="esF" novalidate><label for="esC">Está en desarrollo. Déjanos tu correo y te avisamos cuando abra.</label><div><input id="esC" type="email" autocomplete="email" maxlength="120" placeholder="tu@correo.cl" required><button class="b">Avísame</button></div></form>
+      <div class="esp" id="esQ" hidden><p>Anotado. Una pregunta: ¿cómo llevas hoy tus inversiones?</p><div class="eli" id="esO" role="group" aria-label="Cómo llevas hoy tus inversiones"></div></div>
+      <p class="mini" id="esS" aria-live="polite">Solo lo usaremos para ese aviso. <a class="a" href="privacidad.html">Privacidad</a> · ¿Ya tienes cuenta? <a class="a" href="app/" data-entrar>Entrar</a></p></div>
     <div class="fo"><div class="tel" id="tel"><img id="tA" src="capturas/inicio.jpg?v=5" alt="Pantalla de la app con una cartera de ejemplo" width="659" height="1408"><img id="tB" alt="" width="659" height="1408"></div>
       <div class="pr" id="pr" role="group" aria-label="Mira qué responde la app"></div></div>
   </div>
@@ -108,5 +109,5 @@
 
 </main>
 <footer class="pie"><div class="w"><p>Herramienta de registro y análisis personal. No entrega asesoría financiera. Invertir tiene riesgo y puedes perder dinero.</p><p>© 2026 V.H. Capital, Concepción, Chile · <a href="privacidad.html">Privacidad</a></p></div></footer>
-<script src="datos.js?v=6"></script><script src="base.js?v=6"></script><script src="comun.js?v=9"></script><script src="grafico.js?v=2"></script><script src="vistas.js?v=7"></script>
+<script src="datos.js?v=6"></script><script src="base.js?v=6"></script><script src="comun.js?v=9"></script><script src="grafico.js?v=2"></script><script src="vistas.js?v=8"></script>
 </body></html>
