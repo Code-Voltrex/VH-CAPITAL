@@ -24,7 +24,7 @@ function lienzo(cv) { const W = cv.clientWidth, H = cv.clientHeight, k = Math.mi
 const calor = (v, t) => { const k = Math.min(1, Math.abs(v) / t), a = v >= 0 ? [22, 130, 66] : [196, 44, 52], z = raiz.dataset.cielo === 'dia' ? [120, 136, 158] : [44, 56, 78]; return `rgb(${a.map((c, i) => Math.round(z[i] + (c - z[i]) * (.25 + .75 * k))).join()})`; };
 
 // Entiende 1500, 1.500, 1.500,50 y 1,500.50.
-const leer = t => { let s = String(t).replace(/[^\d.,\-]/g, ''); const c = s.lastIndexOf(','), p = s.lastIndexOf('.'); if (c >= 0 && p >= 0) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else if (c >= 0) s = (s.match(/,/g).length > 1) ? s.replace(/,/g, '') : s.replace(',', '.'); else if (p >= 0 && /^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return s === '' ? 0 : +s; };
+const leer = t => { let s = String(t).replace(/[^\d.,\-]/g, ''); const c = s.lastIndexOf(','), p = s.lastIndexOf('.'); if (c >= 0 && p >= 0) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else if (c >= 0) s = (s.match(/,/g).length > 1) ? s.replace(/,/g, '') : s.replace(',', '.'); else if (p >= 0 && /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return s === '' ? 0 : +s; };
 const grande = n => { if (!isFinite(n)) return 'más de 10³⁰⁸'; const a = Math.abs(n); if (a >= 1e15) { const e = Math.floor(Math.log10(a)); return num(n / Math.pow(10, e), 2) + ' × 10' + String(e).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); } return fijo(n, a >= 1e13 ? 0 : 2); };
 // Versión del mes desde la fuente; si falla o viene incompleta, queda la copia local.
 fetch('https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
