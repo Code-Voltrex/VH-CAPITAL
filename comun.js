@@ -29,5 +29,5 @@ const grande = n => { if (!isFinite(n)) return 'más de 10³⁰⁸'; const a = M
 // Versión del mes desde la fuente; si falla o viene incompleta, queda la copia local.
 fetch('https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
   const f = t.trim().split(/\r?\n/), k = f[0].split(','), col = n => k.indexOf(n), q = [col('SP500'), col('Dividend'), col('Consumer Price Index'), col('Long Interest Rate'), col('PE10')], S = { p: [], d: [], c: [], r: [], e: [] }; if (q.includes(-1) || !f[1].startsWith('1871-01')) return;
-  f.slice(1).forEach(l => { const v = l.split(','); ['p', 'd', 'c', 'r', 'e'].forEach((n, i) => S[n].push(v[q[i]] === '' || v[q[i]] == null ? null : +v[q[i]])); }); if (S.p.length <= X.n || S.p.some(v => !(v > 0)) || S.c.some(v => !(v > 0))) return; preparar(S); dispatchEvent(new Event('datos'));
+  f.slice(1).forEach(l => { const v = l.split(','); ['p', 'd', 'c', 'r', 'e'].forEach((n, i) => S[n].push(v[q[i]] === '' || v[q[i]] == null || isNaN(v[q[i]]) ? null : +v[q[i]])); }); if (S.p.length <= X.n || S.p.some(v => !(v > 0)) || S.c.some(v => !(v > 0))) return; preparar(S); dispatchEvent(new Event('datos'));
 }).catch(() => {});

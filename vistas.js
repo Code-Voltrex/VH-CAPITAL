@@ -36,6 +36,8 @@ const anios = n => n === 1 ? '1 año' : n + ' años';
 const tiempo = k => { const a = Math.floor(k / 12), m = k % 12; return [a ? anios(a) : '', m ? m + (m === 1 ? ' mes' : ' meses') : ''].filter(Boolean).join(' y ') || '0 meses'; };
 {
   const cu = $('#cu'), an = $('#an'), mo = $('#mo'), ta = $('#ta'), T = $('#total'), O = $('#esce'); let caso = 1, vis = 0, raf, M = [], meta = 'casa', memo = {};
+  // Enter en un campo no recarga la página.
+  $('#v-simulador form').addEventListener('submit', e => e.preventDefault());
   mo.innerHTML = opciones(['CLP', 'US$', '€', 'MXN', 'ARS', 'COP', 'PEN', '$']);
   // Veces que crece cada aporte de fin de mes durante k meses, con rendimiento mensual m.
   const veces = (m, k) => Math.abs(m) < 1e-12 ? k : (Math.pow(1 + m, k) - 1) / m, mensual = r => Math.pow(1 + r, 1 / 12) - 1;
