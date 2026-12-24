@@ -212,7 +212,7 @@ addEventListener('hashchange', () => mostrar()); mostrar(true);
   F.onsubmit = e => {
     e.preventDefault(); correo = C.value.trim(); if (!C.checkValidity() || !/\.[^.@\s]+$/.test(correo)) { S.textContent = 'Revisa tu correo: parece incompleto.'; C.focus(); return; }
     const b = F.querySelector('button'); b.disabled = true; S.textContent = 'Anotando…';
-    acepta = $('#esN').checked; manda({ p_correo: correo, p_novedades: acepta, p_origen: origen }).then(() => { F.hidden = true; $('#esQ').hidden = false; S.innerHTML = base; }).catch(() => { S.textContent = 'No pudimos anotarte. Revisa tu conexión y vuelve a intentarlo.'; }).finally(() => { b.disabled = false; });
+    acepta = $('#esN').checked; manda({ p_correo: correo, p_novedades: acepta, p_origen: origen }).then(() => { if (acepta) fetch('https://zwqejyxzgpjrubewletw.supabase.co/functions/v1/lista', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'bienvenida', correo }), keepalive: true }).catch(() => {}); F.hidden = true; $('#esQ').hidden = false; S.innerHTML = base; }).catch(() => { S.textContent = 'No pudimos anotarte. Revisa tu conexión y vuelve a intentarlo.'; }).finally(() => { b.disabled = false; });
   };
   $('#esO').innerHTML = [['planilla', 'En una planilla'], ['app', 'En la app de mi bróker'], ['brokers', 'En varios brókers'], ['nada', 'No llevo registro']].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
   $('#esO').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#esQ').innerHTML = `<p>Gracias. Te escribiremos cuando abra${acepta ? ' y una vez al mes' : ''}.</p>`; manda({ p_correo: correo, p_como: b.dataset.k }).catch(() => {}); };

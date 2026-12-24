@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Correos · V.H. Capital</title><link rel="icon" type="image/png" href="favicon.png"><style>
+@font-face{font-family:On;src:url(fuentes/onest.woff2);font-weight:100 900}*{box-sizing:border-box}body{margin:0;background:#0B0E14;color:#E6EDF3;font:17px/1.6 On,"Segoe UI",sans-serif;color-scheme:dark}a{color:#6FB3FF}.w{width:min(680px,100% - 32px);margin:auto}header{border-bottom:1px solid #1E2736;padding:14px 0}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}header img{height:42px;display:block}header small{text-align:right;font-size:13px;line-height:1.4}header small a{color:#A9B8CC;text-decoration:none}h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.03em;margin:44px 0 12px;text-wrap:balance}p{margin:0 0 16px}.s{color:#A9B8CC}button{font:700 17px On,sans-serif;background:#3FB950;color:#04140A;border:0;border-radius:99px;padding:14px 26px;cursor:pointer;margin:8px 0 24px}button:disabled{opacity:.6}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#121926;border:1px solid #1E2736;border-radius:16px;padding:20px;margin:0 0 20px}:focus-visible{outline:3px solid #6FB3FF;outline-offset:3px}</style></head><body>
+<header><div class="w"><a href="./" aria-label="V.H. Capital, ir al inicio"><img src="logo.png" alt="V.H. Capital"></a><small><a href="https://www.instagram.com/l_voltrex_l">Instagram @l_voltrex_l</a><br><a href="https://www.linkedin.com/in/victorhenriquez94">LinkedIn /in/victorhenriquez94</a></small></div></header>
+<main class="w" id="m" aria-live="polite"><h1>Un momento…</h1></main>
+<script>
+'use strict';
+const m = document.getElementById('m'), q = new URLSearchParams(location.search), L = 'https://zwqejyxzgpjrubewletw.supabase.co/functions/v1/lista';
+const manda = d => fetch(L, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || 'No pudimos completar esto. Inténtalo más tarde.'); return j; });
+const pon = (t, ...p) => { const h = document.createElement('h1'); h.textContent = t; m.replaceChildren(h, ...p); };
+const par = (t, c) => { const p = document.createElement('p'); p.textContent = t; if (c) p.className = c; return p; };
+const boton = (t, f) => { const b = document.createElement('button'), e = par('', 's'); b.type = 'button'; b.textContent = t; b.onclick = () => { b.disabled = true; f().catch(x => { b.disabled = false; e.textContent = x.message === 'Failed to fetch' ? 'Revisa tu conexión y vuelve a intentarlo.' : x.message; }); }; return [b, e]; };
+const volver = () => { const p = par(''), a = document.createElement('a'); a.href = './'; a.textContent = 'Ir a V.H. Capital'; p.append(a); return p; };
+if (q.get('salir')) pon('¿Quieres salir de la lista?', par('Borramos tu correo. No recibirás el correo del mes ni el aviso cuando abra la app.', 's'),
+  ...boton('Salir y borrar mi correo', () => manda({ accion: 'salir', t: q.get('salir') }).then(() => pon('Listo, saliste de la lista', par('Borramos tu correo. Si algún día quieres volver, puedes anotarte otra vez.', 's'), volver()))), volver());
+else if (q.get('aprobar')) {
+  const t = q.get('aprobar'), F = d => d.split('-').reverse().join('-');
+  const ver = c => { const T = document.createElement('pre'); T.textContent = c.cuerpo;
+    const E = { borrador: 'Por aprobar', aprobado: 'Aprobado', enviado: 'Enviado', vencido: 'Venció sin enviarse' };
+    pon(E[c.estado], par(c.estado === 'borrador' ? 'Si lo apruebas, sale el ' + F(c.enviar_el) + '. Si ya pasó ese día, sale ahora.' : c.estado === 'aprobado' ? 'Sale el ' + F(c.enviar_el) + '.' : '', 's'),
+      ...(c.estado === 'borrador' ? boton('Aprobar envío', () => manda({ accion: 'aprobar', t }).then(ver)) : []), par('Asunto: ' + c.asunto), par('Vista previa: ' + c.previa, 's'), T); };
+  manda({ accion: 'ver', t }).then(ver).catch(e => pon('No pudimos abrir el correo', par(e.message, 's'), volver()));
+} else pon('Este enlace está incompleto', par('Ábrelo de nuevo desde el correo que recibiste.', 's'), volver());
+</script></body></html>
