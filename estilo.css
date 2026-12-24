@@ -166,3 +166,6 @@ summary::after{content:"";position:absolute;right:8px;top:25px;width:10px;height
 /* Monto del simulador: la moneda va en su propia fila cuando la columna es angosta, para que el monto nunca se corte. */
 @media(min-width:941px){.plt{flex-wrap:wrap;padding-left:7px}.plt select{flex:1 0 100%}.plt input{padding-left:10px}}
 @media(max-width:350px){.num input{font-size:22px}}
+
+.esp .acep{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;font-size:15px;color:var(--mut);cursor:pointer}.esp .acep input{flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;accent-color:#3FB950}
+.gra2{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;max-width:520px;font-size:15px}.gra2 b{flex-basis:100%;font-weight:640}.gra2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:620}.gra2 a:hover{border-color:var(--azul)}
