@@ -7,12 +7,9 @@ html,body{margin:0;background:#0B0E14;color:#BCCADB;font:15px system-ui,"Segoe U
 #c img{width:220px}#c i{width:34px;height:34px;border:3px solid #243044;border-top-color:#3FB950;border-radius:50%;animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}a{color:#3FB950}
 #pdf{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}#pdf canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 14px #0008}
-#xl{padding:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tabs button{background:#141925;color:#BCCADB;border:1px solid #243044;border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}
-.tabs button.on{background:#3FB950;color:#0B0E14;border-color:#3FB950;font-weight:700}
+#xl{padding:12px;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column}#xl iframe{flex:1;min-height:0;width:100%;border:0;background:#0B0E14}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}.bar a{background:#3FB950;color:#0B0E14;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:10px}
-.nota{color:#7D8CA3;font-size:13px}.hoja{overflow:auto;border:1px solid #243044;border-radius:10px;background:#141925}
-.hoja table{border-collapse:collapse;font-size:13px}.hoja td{border:1px solid #1E2838;padding:4px 8px;white-space:nowrap;color:#D6E0EC}
-.hoja tr:first-child td{background:#1B2333;font-weight:700}
+.nota{color:#7D8CA3;font-size:13px}
 </style></head>
 <body><div id="c"><img src="logo.png" alt="V.H. Capital"><i id="r"></i><p id="m">Abriendo el archivo…</p></div>
 <script>
@@ -20,11 +17,54 @@ html,body{margin:0;background:#0B0E14;color:#BCCADB;font:15px system-ui,"Segoe U
 // Solo abre enlaces firmados del bucket privado «analisis» de Supabase, que la app entrega a usuarios con sesión iniciada y que vencen en una hora.
 // Informe interactivo (.html comprimido), PDF (con PDF.js) y Excel (vista previa con SheetJS y botón de descarga).
 // El enlace va después del «#»: no viaja al servidor.
-// Esta página comparte dirección con la app, donde vive la sesión. Por eso el informe corre en un marco aislado:
+// Esta página comparte dirección con la app, donde vive la sesión. Por eso el informe y el Excel corren en un marco aislado:
 // aunque un archivo trajera código dañino, no puede leer la sesión ni tocar la app.
 const msj = (t) => { document.getElementById('r')?.remove(); document.getElementById('m').innerHTML = t; };
 const VOLVER = 'Vuelve a abrirlo desde la app o la web con tu sesión iniciada.';
 const cargar = (src, firma) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.integrity = firma; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+// Página del marco aislado del Excel. Su CSP solo permite la librería fijada por su huella: ni conexiones ni imágenes.
+const MARCO_EXCEL = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>html,body{margin:0;background:#0B0E14;color:#BCCADB;font:15px system-ui,"Segoe UI",Roboto,sans-serif}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tabs button{background:#141925;color:#BCCADB;border:1px solid #243044;border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer}
+.tabs button.on{background:#3FB950;color:#0B0E14;border-color:#3FB950;font-weight:700}
+.hoja{overflow:auto;border:1px solid #243044;border-radius:10px;background:#141925}table{border-collapse:collapse;font-size:13px}
+td{border:1px solid #1E2838;padding:4px 8px;white-space:nowrap;color:#D6E0EC}tr:first-child td{background:#1B2333;font-weight:700}</style></head>
+<body><div class="tabs" id="t"></div><div class="hoja" id="h">Abriendo el archivo…</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"><\/script>
+<script>
+onmessage = (e) => {
+  if (e.source !== parent) return;
+  onmessage = null;
+  const t = document.getElementById('t'), h = document.getElementById('h');
+  try {
+    const wb = XLSX.read(e.data, { type: 'array', cellHTML: false });
+    const ver = (n) => {
+      for (const b of t.children) b.classList.toggle('on', b.textContent === n);
+      const s = wb.Sheets[n], tabla = document.createElement('table');
+      if (s && s['!ref']) {
+        const r = XLSX.utils.decode_range(s['!ref']), tapadas = new Set(), unidas = new Map();
+        for (const u of s['!merges'] || []) {
+          unidas.set(u.s.r + ',' + u.s.c, u);
+          for (let i = u.s.r; i <= u.e.r; i++) for (let j = u.s.c; j <= u.e.c; j++) if (i !== u.s.r || j !== u.s.c) tapadas.add(i + ',' + j);
+        }
+        for (let i = r.s.r; i <= r.e.r; i++) {
+          const fila = tabla.insertRow();
+          for (let j = r.s.c; j <= r.e.c; j++) {
+            const k = i + ',' + j; if (tapadas.has(k)) continue;
+            const c = s[XLSX.utils.encode_cell({ r: i, c: j })], td = fila.insertCell(), u = unidas.get(k);
+            if (u) { td.rowSpan = u.e.r - u.s.r + 1; td.colSpan = u.e.c - u.s.c + 1; }
+            if (c && c.t !== 'z') td.textContent = XLSX.utils.format_cell(c);
+          }
+        }
+      }
+      h.replaceChildren(tabla);
+    };
+    for (const n of wb.SheetNames) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => ver(n); t.appendChild(b); }
+    ver(wb.SheetNames[0]);
+  } catch (_) { h.textContent = 'No se pudo mostrar la vista previa. Descarga el Excel para verlo.'; }
+};
+<\/script></body></html>`;
 (async () => {
   const p = new URLSearchParams(location.hash.slice(1)), u = p.get('u') || '';
   if (p.get('t')) document.title = 'V.H. Capital · ' + p.get('t');
@@ -61,16 +101,14 @@ const cargar = (src, firma) => new Promise((ok, no) => { const s = document.crea
       return;
     }
     if (ruta.endsWith('.xlsx')) {
-      await cargar('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw');
-      const wb = XLSX.read(datos, { type: 'array', cellHTML: false }), nombre = ruta.split('/').pop();
-      document.body.innerHTML = '<div id="xl"><div class="bar"><a id="d">Descargar Excel</a><span class="nota">Vista previa de los datos de cada hoja. Los gráficos, colores y fórmulas se ven al abrir el Excel descargado.</span></div><div class="tabs" id="t"></div><div class="hoja" id="h"></div></div>';
+      const nombre = ruta.split('/').pop();
+      document.body.innerHTML = '<div id="xl"><div class="bar"><a id="d">Descargar Excel</a><span class="nota">Vista previa de los datos de cada hoja. Los gráficos, colores y fórmulas se ven al abrir el Excel descargado.</span></div></div>';
       const d = document.getElementById('d'); d.href = dir.href + '&download=' + encodeURIComponent(nombre); d.setAttribute('download', nombre);
-      const ver = (n) => {
-        document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.textContent === n));
-        document.getElementById('h').innerHTML = XLSX.utils.sheet_to_html(wb.Sheets[n], { header: '', footer: '' });
-      };
-      for (const n of wb.SheetNames) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => ver(n); document.getElementById('t').appendChild(b); }
-      ver(wb.SheetNames[0]); return;
+      // El Excel se lee y se dibuja dentro de un marco aislado, sin acceso a la sesión ni a la red. Además, cada celda se escribe como texto, nunca como HTML.
+      const m = document.createElement('iframe');
+      m.setAttribute('sandbox', 'allow-scripts'); m.title = 'Vista previa del Excel'; m.srcdoc = MARCO_EXCEL;
+      m.onload = () => { m.onload = null; m.contentWindow.postMessage(datos, '*', [datos]); };   // «*»: un marco aislado no tiene dirección propia
+      document.getElementById('xl').appendChild(m); return;
     }
     msj('Este tipo de archivo no se puede mostrar aquí.');
   } catch (e) {
