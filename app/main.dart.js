@@ -35593,7 +35593,7 @@ if(r)q.push("- A 180 d\xedas: media "+A.bF(A.an(o.h(0,"r180")),2,!0)+" \xb7 a 30
 if(s!=null){r=A.an(J.j(s,"n"))
 r=(r==null?0:r)>0}else r=!1
 if(r){r=J.Z(s)
-q.push("- En este mismo activo: "+A.am(A.an(r.h(s,"n")),0)+" se\xf1ales, media a 90 d\xedas "+A.bF(A.an(r.h(s,"r90")),2,!0)+".")}q.push("- De ellas, "+A.am(A.an(o.h(0,"reales")),0)+" son se\xf1ales reales (ranking, compras y ventas) y el resto historia de mercado. El pasado no garantiza el futuro.")
+q.push("- En este mismo activo: "+A.am(A.an(r.h(s,"n")),0)+" se\xf1ales, media a 90 d\xedas "+A.bF(A.an(r.h(s,"r90")),2,!0)+".")}q.push("- De ellas, "+A.am(A.an(o.h(0,"reales")),0)+" son se\xf1ales reales (ranking, compras y ventas) y el resto historia de mercado. Esa historia solo incluye empresas que siguen en el ranking y sus per\xedodos se superponen: el acierto real suele ser menor. El pasado no garantiza el futuro.")
 return B.b.aX(q,"\n")},
 HC(a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=null,b="fecha",a="inflacion",a0="geopolitica",a1=a2.as
 a1=a1==null?c:a1.h(0,"macro")
@@ -128392,7 +128392,7 @@ $2(a,b){var s,r,q=null,p=$.b6v().a
 if(p==null||p===$.b6w().a)return B.aC
 s=A.ci(14)
 r=t.p
-return A.c6(q,A.aP(A.b([B.S3,B.aK,A.bV(A.at(A.b([B.ahJ,A.L(p+" \xb7 tienes la 2.0.112",q,q,q,q,B.ag,q,q,q)],r),B.r,q,B.h,B.i),1),B.aX,A.ey(B.aja,new A.af6(this.a),q),A.eZ(q,q,q,B.S5,q,q,new A.af7(p),q,q,q,"Ahora no",q)],r),B.l,B.h,B.i,0),B.p,q,q,new A.c5(q,q,q,s,q,B.vs,B.a3),q,q,B.Pr,B.Pz,q,q,q)},
+return A.c6(q,A.aP(A.b([B.S3,B.aK,A.bV(A.at(A.b([B.ahJ,A.L(p+" \xb7 tienes la 2.0.113",q,q,q,q,B.ag,q,q,q)],r),B.r,q,B.h,B.i),1),B.aX,A.ey(B.aja,new A.af6(this.a),q),A.eZ(q,q,q,B.S5,q,q,new A.af7(p),q,q,q,"Ahora no",q)],r),B.l,B.h,B.i,0),B.p,q,q,new A.c5(q,q,q,s,q,B.vs,B.a3),q,q,B.Pr,B.Pz,q,q,q)},
 $S:46}
 A.af6.prototype={
 $0(){return A.aFl(this.a)},
@@ -128426,7 +128426,7 @@ s.d=!1
 s.e=this.b?null:"No se pudo revisar. Comprueba tu conexi\xf3n."},
 $S:0}
 A.aMN.prototype={
-$3(a,b,c){var s=null,r=A.L("Versi\xf3n 2.0.112",s,s,s,s,s,s,s,s),q=this.a
+$3(a,b,c){var s=null,r=A.L("Versi\xf3n 2.0.113",s,s,s,s,s,s,s,s),q=this.a
 if(q.d)q="Buscando\u2026"
 else{q=q.e
 if(q==null)q="La web se actualiza sola"}q=A.L(q,s,s,s,s,s,s,s,s)
